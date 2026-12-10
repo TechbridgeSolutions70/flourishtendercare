@@ -7497,11 +7497,17 @@ main > .section:first-child {
   z-index: 0;
 }
 
-.service-order-link:hover {
-  transform: translateY(-2px) scale(1.025);
+.service-order-link:hover,
+.service-order-link:focus-visible {
+  transform: translateY(-3px) scale(1.06);
   z-index: 2;
   border-color: rgba(185, 29, 43, 0.48);
-  box-shadow: 0 16px 32px rgba(17, 49, 78, 0.14);
+  box-shadow: 0 20px 40px rgba(17, 49, 78, 0.18);
+}
+
+.service-order-link:focus-visible {
+  outline: 3px solid rgba(185, 29, 43, 0.35);
+  outline-offset: 3px;
 }
 
 .service-order-number {
