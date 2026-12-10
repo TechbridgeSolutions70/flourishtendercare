@@ -1,0 +1,409 @@
+import { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowRight, CalendarDays, Clock3, Home, ListOrdered, MapPin, Music2, TreePine } from 'lucide-react';
+import schoolLogo from '../Public/logo/logo1.jpeg';
+
+const songs = {
+  'santa-claus-is-coming': {
+    title: 'Santa Claus Is Coming to Town',
+    lyrics: null,
+  },
+  'we-wish-you-a-merry-christmas': {
+    title: 'We Wish You a Merry Christmas',
+    lyrics: [
+      'We wish you a Merry Christmas,\nWe wish you a Merry Christmas,\nWe wish you a Merry Christmas\nAnd a Happy New Year.',
+      'Good tidings we bring\nto you and your kin;\nGood tidings for Christmas\nand a Happy New Year.',
+      'Now bring us some figgy pudding,\nNow bring us some figgy pudding,\nNow bring us some figgy pudding,\nAnd bring it out here.',
+      'Good tidings we bring\nto you and your kin;\nGood tidings for Christmas\nand a Happy New Year.',
+      'We all like our figgy pudding,\nWe all like our figgy pudding,\nWe all like our figgy pudding,\nSo bring it out here.',
+      'Good tidings we bring\nto you and your kin;\nGood tidings for Christmas\nand a Happy New Year.',
+    ],
+  },
+  'deck-the-halls': {
+    title: 'Deck the Halls',
+    lyrics: [
+      'Deck the hall with boughs of holly,\nFa la la la la, la la la la.\n’Tis the season to be jolly,\nFa la la la la, la la la la.\nDon we now our gay apparel,\nFa la la, la la la, la la la.\nTroll the ancient Yuletide carol,\nFa la la la la, la la la la.',
+      'See the blazing Yule before us,\nFa la la la la, la la la la.\nStrike the harp and join the chorus,\nFa la la la la, la la la la.\nFollow me in merry measure,\nFa la la, la la la, la la la.\nWhile I tell of Yuletide treasure,\nFa la la la la, la la la la.',
+      'Fast away the old year passes,\nFa la la la la, la la la la.\nHail the new, ye lads and lasses,\nFa la la la la, la la la la.\nSing we joyous, all together,\nFa la la, la la la, la la la.\nHeedless of the wind and weather,\nFa la la la la, la la la la.',
+    ],
+  },
+  'jingle-bells': {
+    title: 'Jingle Bells',
+    lyrics: [
+      'Dashing through the snow,\nin a one-horse open sleigh,\nO’er the fields we go,\nlaughing all the way.\nBells on bobtails ring,\nmaking spirits bright,\nWhat fun it is to ride and sing\na sleighing song tonight!',
+      'Jingle bells, jingle bells,\njingle all the way!\nOh, what fun it is to ride\nin a one-horse open sleigh.',
+      'A day or two ago,\nI thought I’d take a ride,\nAnd soon Miss Fanny Bright\nwas seated by my side.\nThe horse was lean and lank,\nmisfortune seemed his lot,\nHe got into a drifted bank,\nand then we got upsot.',
+      'Jingle bells, jingle bells,\njingle all the way!\nOh, what fun it is to ride\nin a one-horse open sleigh.',
+      'A day or two ago,\nthe story I must tell,\nI went out on the snow,\nand on my back I fell.\nA gent was riding by\nin a one-horse open sleigh;\nhe laughed as there I sprawling lie,\nbut quickly drove away.',
+      'Jingle bells, jingle bells,\njingle all the way!\nOh, what fun it is to ride\nin a one-horse open sleigh.',
+      'Now the ground is white,\ngo it while you’re young;\ntake the girls tonight\nand sing this sleighing song.\nJust get a bob-tailed bay,\ntwo-forty for his speed,\nthen hitch him to an open sleigh,\nand crack! you’ll take the lead.',
+      'Jingle bells, jingle bells,\njingle all the way!\nOh, what fun it is to ride\nin a one-horse open sleigh.',
+    ],
+  },
+  '12-days-of-christmas': {
+    title: '12 Days of Christmas',
+    lyrics: [
+      'On the first day of Christmas\nmy true love sent to me\na partridge in a pear tree.',
+      'On the second day of Christmas\nmy true love sent to me\ntwo turtle doves,\nand a partridge in a pear tree.',
+      'On the third day of Christmas\nmy true love sent to me\nthree French hens,\ntwo turtle doves,\nand a partridge in a pear tree.',
+      'On the fourth day of Christmas\nmy true love sent to me\nfour calling birds,\nthree French hens,\ntwo turtle doves,\nand a partridge in a pear tree.',
+      'On the fifth day of Christmas\nmy true love sent to me\nfive gold rings,\nfour calling birds,\nthree French hens,\ntwo turtle doves,\nand a partridge in a pear tree.',
+      'On the sixth day of Christmas\nmy true love sent to me\nsix geese a-laying,\nfive gold rings,\nfour calling birds,\nthree French hens,\ntwo turtle doves,\nand a partridge in a pear tree.',
+      'On the seventh day of Christmas\nmy true love sent to me\nseven swans a-swimming,\nsix geese a-laying,\nfive gold rings,\nfour calling birds,\nthree French hens,\ntwo turtle doves,\nand a partridge in a pear tree.',
+      'On the eighth day of Christmas\nmy true love sent to me\neight maids a-milking,\nseven swans a-swimming,\nsix geese a-laying,\nfive gold rings,\nfour calling birds,\nthree French hens,\ntwo turtle doves,\nand a partridge in a pear tree.',
+      'On the ninth day of Christmas\nmy true love sent to me\nnine ladies dancing,\neight maids a-milking,\nseven swans a-swimming,\nsix geese a-laying,\nfive gold rings,\nfour calling birds,\nthree French hens,\ntwo turtle doves,\nand a partridge in a pear tree.',
+      'On the tenth day of Christmas\nmy true love sent to me\nten lords a-leaping,\nnine ladies dancing,\neight maids a-milking,\nseven swans a-swimming,\nsix geese a-laying,\nfive gold rings,\nfour calling birds,\nthree French hens,\ntwo turtle doves,\nand a partridge in a pear tree.',
+      'On the eleventh day of Christmas\nmy true love sent to me\neleven pipers piping,\nten lords a-leaping,\nnine ladies dancing,\neight maids a-milking,\nseven swans a-swimming,\nsix geese a-laying,\nfive gold rings,\nfour calling birds,\nthree French hens,\ntwo turtle doves,\nand a partridge in a pear tree.',
+      'On the twelfth day of Christmas\nmy true love sent to me\ntwelve drummers drumming,\neleven pipers piping,\nten lords a-leaping,\nnine ladies dancing,\neight maids a-milking,\nseven swans a-swimming,\nsix geese a-laying,\nfive gold rings,\nfour calling birds,\nthree French hens,\ntwo turtle doves,\nand a partridge in a pear tree.',
+    ],
+  },
+  'joy-to-the-world': {
+    title: 'Joy to the World',
+    lyrics: [
+      'Joy to the world; the Lord is come;\nLet Earth receive her King;\nLet ev\'ry heart prepare him room,\nAnd heav\'n and nature sing.',
+      'Joy to the Earth, the Savior reigns;\nOur mortal songs employ,\nWhile fields and floods, rocks, hills and plains,\nRepeat the sounding joy.',
+      'No more let sins and sorrows grow,\nNor thorns infest the ground;\nHe comes to make his blessings flow\nFar as the curse is found.',
+      'He rules the world with truth and grace,\nAnd makes the nations prove\nThe glories of his righteousness,\nAnd wonders of his love.',
+    ],
+  },
+  'silent-night': {
+    title: 'Silent Night',
+    lyrics: [
+      'Silent night, holy night,\nAll is calm, all is bright\nRound yon virgin mother and child!\nHoly Infant so tender and mild,\nSleep in heavenly peace,\nSleep in heavenly peace.',
+      'Silent night, holy night,\nDarkness flies, all is light;\nShepherds hear the angels sing,\n"Alleluia! hail the King!\nChrist the Savior is born,\nChrist the Savior is born."',
+      'Silent night, holy night,\nSon of God, love\'s pure light\nRadiant beams from Thy holy face,\nWith the dawn of redeeming grace,\nJesus, Lord, at Thy birth,\nJesus, Lord, at Thy birth.',
+      'Silent night, holy night,\nWondrous star, lend the light;\nWith the angels let us sing\nAlleluia to our King;\nChrist the Savior is born,\nChrist the Savior is born.',
+    ],
+  },
+  'arabataribiti': { title: 'Arabataribiti', lyrics: null },
+  'oba-ni-jesu': { title: 'Oba Ni Jesu', lyrics: null },
+  'okan-mi-korin-yin': { title: "Okan Mi K'orin Yin", lyrics: null },
+  'feliz-navidad': { title: 'Feliz Navidad', lyrics: null },
+};
+
+const serviceItems = [
+  { slug: 'opening-prayer', title: 'Opening Prayer', description: 'The service begins with an opening prayer.' },
+  {
+    slug: 'first-bible-reading',
+    title: 'First Bible Reading',
+    presenter: 'Omoigberale Chloe',
+    scripture: 'Isaiah 9:6',
+    reading: [
+      { verse: '6', text: 'For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.' },
+    ],
+  },
+  { slug: 'welcome-address', title: 'Welcome Address', presenter: 'Mrs Dungvwah' },
+  { slug: 'jingle-bell-parade', title: 'Jingle Bell Parade', description: 'Adorable Entrance' },
+  {
+    slug: 'mass-choir-medley-1',
+    title: 'Mass Choir Medley 1',
+    songs: ['santa-claus-is-coming', 'we-wish-you-a-merry-christmas', 'deck-the-halls'],
+  },
+  {
+    slug: 'second-bible-reading',
+    title: 'Second Bible Reading',
+    presenter: 'Shawn Olu-Johnson',
+    scripture: 'Luke 2:1–14',
+    reading: [
+      { verse: '1', text: 'And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed.' },
+      { verse: '2', text: '(And this taxing was first made when Cyrenius was governor of Syria.)' },
+      { verse: '3', text: 'And all went to be taxed, every one into his own city.' },
+      { verse: '4', text: 'And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:)' },
+      { verse: '5', text: 'To be taxed with Mary his espoused wife, being great with child.' },
+      { verse: '6', text: 'And so it was, that, while they were there, the days were accomplished that she should be delivered.' },
+      { verse: '7', text: 'And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.' },
+      { verse: '8', text: 'And there were in the same country shepherds abiding in the field, keeping watch over their flock by night.' },
+      { verse: '9', text: 'And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid.' },
+      { verse: '10', text: 'And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.' },
+      { verse: '11', text: 'For unto you is born this day in the city of David a Saviour, which is Christ the Lord.' },
+      { verse: '12', text: 'And this shall be a sign unto you; Ye shall find the babe wrapped in swaddling clothes, lying in a manger.' },
+      { verse: '13', text: 'And suddenly there was with the angel a multitude of the heavenly host praising God, and saying,' },
+      { verse: '14', text: 'Glory to God in the highest, and on earth peace, good will toward men.' },
+    ],
+  },
+  { slug: 'hymn-1', title: 'Hymn 1', songs: ['joy-to-the-world'] },
+  { slug: 'choreography-dance', title: 'Choreography Dance' },
+  {
+    slug: 'mass-choir-medley-2',
+    title: 'Mass Choir Medley 2',
+    songs: ['jingle-bells', '12-days-of-christmas'],
+  },
+  { slug: 'drama', title: 'Drama', description: 'The Light in Me' },
+  { slug: 'hymn-2', title: 'Hymn 2', songs: ['silent-night'] },
+  { slug: 'christmas-message', title: 'Christmas Message', presenter: 'School Daddy' },
+  {
+    slug: 'mass-choir-medley-3',
+    title: 'Mass Choir Medley 3',
+    songs: ['arabataribiti', 'oba-ni-jesu', 'okan-mi-korin-yin'],
+  },
+  { slug: 'cake-cutting', title: 'Cutting of Cake' },
+  { slug: 'santa-surprise', title: 'Santa Surprise', description: 'Sharing of Gifts' },
+  { slug: 'feliz-navidad', title: 'Feliz Navidad', presenter: 'All Pupils', description: 'Closing performance', songs: ['feliz-navidad'] },
+  { slug: 'vote-of-thanks', title: 'Vote of Thanks', presenter: 'School Mummy' },
+  { slug: 'closing-prayer', title: 'Closing Prayer / Benediction' },
+];
+
+function getRoute() {
+  const match = window.location.pathname.match(
+    /^\/(?:chrismtmas|christmas|christmass|progra(?:mme|me))(?:\/([^/]+))?(?:\/([^/]+))?\/?$/i
+  );
+  if (!match) return { type: 'not-found' };
+  if (!match[1]) return { type: 'order' };
+  if (match[1].toLowerCase() === 'song') return { type: 'song', slug: match[2]?.toLowerCase() || '' };
+  if (match[2]) return { type: 'not-found' };
+  return { type: 'service-item', slug: match[1].toLowerCase() };
+}
+
+function ProgramPage() {
+  const route = getRoute();
+
+  if (route.type === 'order') {
+    return <OrderOfServicePage />;
+  }
+
+  if (route.type === 'song') {
+    const song = songs[route.slug];
+    if (song) return <SongLyricsPage song={song} />;
+    return <NotFoundPage />;
+  }
+
+  if (route.type === 'service-item') {
+    const item = serviceItems.find((serviceItem) => serviceItem.slug === route.slug);
+    if (item) return <ServiceItemPage item={item} />;
+  }
+
+  return <NotFoundPage />;
+}
+
+function OrderOfServicePage() {
+  const [compactHeader, setCompactHeader] = useState(false);
+
+  useEffect(() => {
+    const pageShell = document.querySelector('.program-page-shell');
+    if (!pageShell) return undefined;
+
+    const updateHeader = () => setCompactHeader(pageShell.scrollTop > 100);
+    updateHeader();
+    pageShell.addEventListener('scroll', updateHeader, { passive: true });
+
+    return () => pageShell.removeEventListener('scroll', updateHeader);
+  }, []);
+
+  return (
+    <div className="page-shell program-page-shell">
+      <header className="program-page-header">
+        <span className="program-header-home">Christmas celebration</span>
+        <span className="program-all-link">Order of Service</span>
+      </header>
+
+      <main className="program-page-main">
+        <section className={`program-detail-hero christmas-order-hero ${compactHeader ? 'compact' : ''}`}>
+          <div className="program-event-branding">
+            <TreePine className="program-event-tree" size={44} aria-hidden="true" />
+            <img className="program-school-logo" src={schoolLogo} alt="Flourish Tendercare School logo" />
+            <TreePine className="program-event-tree" size={44} aria-hidden="true" />
+          </div>
+          <p className="eyebrow">Flourish Tendercare School</p>
+          <h1>Christmas Carol</h1>
+          <p>End-of-year celebration · Order of Service</p>
+          <div className="program-event-meta">
+            <span><CalendarDays size={17} /> Friday, 11 December 2026</span>
+            <span><Clock3 size={17} /> 12 pm</span>
+            <span><MapPin size={17} /> School Premises</span>
+          </div>
+        </section>
+
+        <ol className="service-order-list" id="service-order-list">
+          {serviceItems.map((item, index) => (
+            <li key={item.slug}>
+              <a className="service-order-link" href={`/chrismtmas/${item.slug}`}>
+                <span className="service-order-number">{index + 1}</span>
+                <span className="service-order-copy">
+                  <strong>{item.title}</strong>
+                  <span>{getItemSummary(item)}</span>
+                </span>
+                <ArrowRight className="service-order-arrow" size={19} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </main>
+
+      <ProgramBottomNav homeActive contentHref="#service-order-list" />
+    </div>
+  );
+}
+
+function ServiceItemPage({ item }) {
+  const itemNumber = serviceItems.findIndex((serviceItem) => serviceItem.slug === item.slug) + 1;
+  const nextItem = serviceItems[itemNumber];
+
+  return (
+    <div className="page-shell program-page-shell">
+      <header className="program-page-header">
+        <a className="program-back-link" href="/chrismtmas" aria-label="Back to order of service">
+          <ArrowLeft size={19} />
+          <span>Go back home</span>
+        </a>
+        <span className="program-all-link">Order of Service</span>
+      </header>
+
+      <main className="program-page-main">
+        <section className="program-detail-hero">
+          <div className="program-detail-icon" aria-hidden="true"><ListOrdered size={30} /></div>
+          <p className="eyebrow">Christmas Carol · Item {itemNumber} of {serviceItems.length}</p>
+          <h1>{item.title}</h1>
+          {item.description && <p>{item.description}</p>}
+          {item.presenter && <p>By {item.presenter}</p>}
+          {item.scripture && <p>{item.scripture}</p>}
+        </section>
+
+        <div id="service-content">
+          {item.reading && <ScripturePassage item={item} />}
+
+          {item.songs && item.songs.length === 1 && (
+            songs[item.songs[0]].lyrics
+              ? <SongLyrics song={songs[item.songs[0]]} />
+              : <LyricsUnavailable song={songs[item.songs[0]]} />
+          )}
+
+          {item.songs && item.songs.length > 1 && (
+            <section className="program-highlights service-song-list" aria-labelledby="service-song-title">
+              <h2 id="service-song-title">Songs</h2>
+              <ol>
+                {item.songs.map((songSlug) => {
+                  const song = songs[songSlug];
+                  return (
+                    <li key={songSlug}>
+                      <a href={`/chrismtmas/song/${songSlug}`}>{song.title}</a>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          )}
+        </div>
+
+        <div className="service-detail-actions">
+          <a className="program-home-cta" href="/chrismtmas">
+            <Home size={18} />
+            <span>Back to programme home</span>
+          </a>
+          {nextItem && (
+            <a className="program-next-link" href={`/chrismtmas/${nextItem.slug}`}>
+              <span>Next: {nextItem.title}</span>
+              <ArrowRight size={18} />
+            </a>
+          )}
+        </div>
+      </main>
+
+      <ProgramBottomNav contentHref="#service-content" />
+    </div>
+  );
+}
+
+function SongLyricsPage({ song }) {
+  return (
+    <div className="page-shell program-page-shell">
+      <header className="program-page-header">
+        <a className="program-back-link" href="/chrismtmas" aria-label="Go back home">
+          <ArrowLeft size={19} />
+          <span>Go back home</span>
+        </a>
+        <span className="program-all-link">Song lyrics</span>
+      </header>
+
+      <main className="program-page-main">
+        <section className="program-detail-hero">
+          <div className="program-detail-icon" aria-hidden="true"><Music2 size={30} /></div>
+          <p className="eyebrow">Christmas Carol · Song lyrics</p>
+          <h1>{song.title}</h1>
+        </section>
+
+        <div id="song-content">
+          {song.lyrics ? <SongLyrics song={song} /> : <LyricsUnavailable song={song} />}
+        </div>
+
+        <a className="program-home-cta" href="/chrismtmas">
+          <ArrowLeft size={18} />
+          <span>Back to programme home</span>
+        </a>
+      </main>
+
+      <ProgramBottomNav contentHref="#song-content" />
+    </div>
+  );
+}
+
+function ScripturePassage({ item }) {
+  return (
+    <section className="program-highlights scripture-reading" aria-label={`${item.scripture} Bible passage`}>
+      <h2>{item.scripture}</h2>
+      <p className="scripture-version">King James Version (KJV)</p>
+      <ol>
+        {item.reading.map((verse) => (
+          <li key={verse.verse}>
+            <span className="scripture-verse-number">{verse.verse}</span>
+            <span>{verse.text}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function SongLyrics({ song }) {
+  return (
+    <section className="program-highlights song-lyrics" aria-label={`Lyrics for ${song.title}`}>
+      <h2>{song.title}</h2>
+      {song.lyrics.map((verse, index) => <p className="song-verse" key={`${song.title}-${index}`}>{verse}</p>)}
+    </section>
+  );
+}
+
+function LyricsUnavailable({ song }) {
+  return (
+    <section className="program-highlights lyrics-unavailable">
+      <h2>{song.title} · Lyrics</h2>
+      <p>Please use the school-approved song sheet for this song’s lyrics.</p>
+    </section>
+  );
+}
+
+function NotFoundPage() {
+  return (
+    <div className="page-shell program-page-shell">
+      <main className="program-not-found">
+        <p className="eyebrow">Christmas Carol</p>
+        <h1>We could not find that page</h1>
+        <a className="btn btn-primary" href="/chrismtmas"><ArrowLeft size={18} /> Go back home</a>
+      </main>
+      <ProgramBottomNav homeActive contentHref="/chrismtmas#service-order-list" />
+    </div>
+  );
+}
+
+function getItemSummary(item) {
+  if (item.presenter && item.scripture) return `By ${item.presenter} · ${item.scripture}`;
+  if (item.presenter) return `By ${item.presenter}`;
+  if (item.scripture) return item.scripture;
+  if (item.songs) return item.songs.map((songSlug) => songs[songSlug].title).join(' · ');
+  return item.description || 'View this part of the service';
+}
+
+function ProgramBottomNav({ homeActive = false, contentHref }) {
+  return (
+    <nav className="program-bottom-nav" aria-label="Page navigation">
+      <a className={homeActive ? 'active' : ''} href="/chrismtmas" aria-label="Home">
+        <Home size={20} />
+        <span>Home</span>
+      </a>
+      <a className={!homeActive ? 'active' : ''} href={contentHref} aria-label="Content">
+        <ListOrdered size={20} />
+        <span>Content</span>
+      </a>
+    </nav>
+  );
+}
+
+export default ProgramPage;

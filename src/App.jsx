@@ -6,6 +6,7 @@ import SurveyPage from './pages/SurveyPage';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
 import TestimonialPage from './pages/TestimonialPage';
+import ProgramPage from './pages/ProgramPage';
 import HeroStatsSection from './components/HeroStatsSection';
 import AboutSection from './components/AboutSection';
 import TestimonialSection from './components/TestimonialSection';
@@ -18,6 +19,7 @@ import Footer from './components/Footer';
 import NewsModal from './components/NewsModal';
 import { useToast } from './components/ToastProvider';
 import usePullToRefresh from './hooks/usePullToRefresh';
+import schoolLogo from './Public/logo/logo1.jpeg';
 function App() {
   const [pageReady, setPageReady] = useState(false);
   const [showNewsModal, setShowNewsModal] = useState(false);
@@ -55,10 +57,13 @@ function App() {
     const path = normalizePath();
     return ['/dashboard', '/admin/dashboard', '/admins/dashboard'].includes(path);
   };
+  const isProgramRoute = () => /^\/(?:chrismtmas|christmas|christmass|progra(?:mme|me))(?:\/[^/]+){0,2}\/?$/i.test(normalizePath());
   const [surveyPageActive, setSurveyPageActive] = useState(() => isSurveyRoute());
   const [testimonialPageActive, setTestimonialPageActive] = useState(() => isTestimonialRoute());
   const [adminPageActive, setAdminPageActive] = useState(() => isAdminRoute());
   const [adminLoginPageActive, setAdminLoginPageActive] = useState(() => isAdminLoginRoute());
+  const [programPageActive, setProgramPageActive] = useState(() => isProgramRoute());
+  const [routePath, setRoutePath] = useState(() => normalizePath());
 
   useLayoutEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -165,11 +170,49 @@ function App() {
       setTestimonialPageActive(isTestimonialRoute());
       setAdminPageActive(isAdminRoute());
       setAdminLoginPageActive(isAdminLoginRoute());
+      setProgramPageActive(isProgramRoute());
+      setRoutePath(normalizePath());
     };
 
     syncRoute();
     window.addEventListener('popstate', syncRoute);
     return () => window.removeEventListener('popstate', syncRoute);
+  }, []);
+
+  useEffect(() => {
+    const handleProgramLink = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!(event.target instanceof Element)) return;
+
+      const link = event.target.closest('a[href]');
+      if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+
+      const url = new URL(link.href, window.location.href);
+      const isProgramUrl = /^\/(?:chrismtmas|christmas|christmass|progra(?:mme|me))(?:\/[^/]+){0,2}\/?$/i.test(url.pathname);
+      if (url.origin !== window.location.origin || !isProgramUrl) return;
+
+      event.preventDefault();
+      const nextLocation = `${url.pathname}${url.search}${url.hash}`;
+      const currentLocation = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+
+      if (nextLocation !== currentLocation) {
+        window.history.pushState(null, '', nextLocation);
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      }
+
+      if (url.hash) {
+        window.setTimeout(() => {
+          const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 40);
+      } else {
+        const pageShell = document.querySelector('.program-page-shell');
+        if (pageShell) pageShell.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    document.addEventListener('click', handleProgramLink);
+    return () => document.removeEventListener('click', handleProgramLink);
   }, []);
 
   useEffect(() => {
@@ -218,11 +261,11 @@ function App() {
   }, [addToast, pageReady]);
 
   useEffect(() => {
-    if (surveyPageActive || testimonialPageActive) return undefined;
+    if (surveyPageActive || testimonialPageActive || programPageActive) return undefined;
 
     const openModal = window.setTimeout(() => setShowNewsModal(true), 1200);
     return () => window.clearTimeout(openModal);
-  }, [surveyPageActive, testimonialPageActive]);
+  }, [surveyPageActive, testimonialPageActive, programPageActive]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !pageReady) return undefined;
@@ -245,6 +288,18 @@ function App() {
 
   usePullToRefresh();
 
+  const loadingScreen = (
+    <main className="site-loader" aria-label="Loading Flourish Tendercare School">
+      <div className="site-loader-content">
+        <img className="site-loader-logo" src={schoolLogo} alt="Flourish Tendercare School" />
+        <p>Nurturing for greatness</p>
+        <div className="site-loader-progress" role="progressbar" aria-label="Loading page">
+          <span />
+        </div>
+      </div>
+    </main>
+  );
+
   if (testimonialPageActive) {
     return <TestimonialPage />;
   }
@@ -261,38 +316,13 @@ function App() {
     return <AdminDashboard />;
   }
 
-  if (!pageReady) {
-    return (
-      <div className="page-shell page-skeleton-shell" aria-label="Loading content">
-        <div className="page-skeleton-hero">
-          <div className="page-skeleton-line long" />
-          <div className="page-skeleton-line medium" />
-          <div className="page-skeleton-line short" />
-          <div className="page-skeleton-row">
-            <div className="page-skeleton-pill" />
-            <div className="page-skeleton-pill" />
-          </div>
-        </div>
+  if (programPageActive) {
+    if (!pageReady) return loadingScreen;
+    return <ProgramPage key={routePath} />;
+  }
 
-        <div className="page-skeleton-grid">
-          <div className="page-skeleton-card">
-            <div className="page-skeleton-line long" />
-            <div className="page-skeleton-line medium" />
-            <div className="page-skeleton-line short" />
-          </div>
-          <div className="page-skeleton-card">
-            <div className="page-skeleton-line long" />
-            <div className="page-skeleton-line medium" />
-            <div className="page-skeleton-line short" />
-          </div>
-          <div className="page-skeleton-card">
-            <div className="page-skeleton-line long" />
-            <div className="page-skeleton-line medium" />
-            <div className="page-skeleton-line short" />
-          </div>
-        </div>
-      </div>
-    );
+  if (!pageReady) {
+    return loadingScreen;
   }
 
   const whatsappLauncher = (
