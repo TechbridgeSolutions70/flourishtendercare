@@ -7467,9 +7467,11 @@ main > .section:first-child {
 }
 
 html.ios-programme-immersive,
-html.ios-programme-immersive body {
+html.ios-programme-immersive body,
+html.mobile-programme-immersive,
+html.mobile-programme-immersive body {
   height: 100%;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 html.ios-programme-immersive body {
@@ -7478,7 +7480,8 @@ html.ios-programme-immersive body {
   inset: auto;
 }
 
-html.ios-programme-immersive .program-page-shell {
+html.ios-programme-immersive .program-page-shell,
+html.mobile-programme-immersive .program-page-shell {
   min-height: 100dvh;
   overflow-y: visible;
   overscroll-behavior: contain;
@@ -7487,7 +7490,8 @@ html.ios-programme-immersive .program-page-shell {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-html.ios-programme-immersive .programme-fullscreen-control {
+html.ios-programme-immersive .programme-fullscreen-control,
+html.mobile-programme-immersive .programme-fullscreen-control {
   right: calc(10px + env(safe-area-inset-right));
   bottom: auto;
   top: calc(10px + env(safe-area-inset-top));

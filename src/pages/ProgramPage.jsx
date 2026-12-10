@@ -278,12 +278,18 @@ function useProgrammeFullscreen() {
     }
 
     const requestFullscreen = root.requestFullscreen || root.webkitRequestFullscreen;
-    if (!requestFullscreen) return;
+    if (!requestFullscreen) {
+      root.classList.add('mobile-programme-immersive');
+      setIsFullscreen(true);
+      return;
+    }
 
     try {
       await requestFullscreen.call(root);
+      root.classList.remove('mobile-programme-immersive');
     } catch {
-      // Browsers may require a user gesture; the floating control remains available.
+      root.classList.add('mobile-programme-immersive');
+      setIsFullscreen(true);
     }
   };
 
@@ -294,12 +300,18 @@ function useProgrammeFullscreen() {
 
     if (isIOSDevice) {
       root.classList.remove('ios-programme-immersive');
+      root.classList.remove('mobile-programme-immersive');
       setIsFullscreen(false);
       return;
     }
 
+    root.classList.remove('mobile-programme-immersive');
+
     const exit = document.exitFullscreen || document.webkitExitFullscreen;
-    if (!document.fullscreenElement || !exit) return;
+    if (!document.fullscreenElement || !exit) {
+      setIsFullscreen(false);
+      return;
+    }
 
     try {
       await exit.call(document);
@@ -310,16 +322,22 @@ function useProgrammeFullscreen() {
 
   useEffect(() => {
     const handleFullscreenChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement) || document.documentElement.classList.contains('ios-programme-immersive'));
+      setIsFullscreen(Boolean(document.fullscreenElement)
+        || document.documentElement.classList.contains('ios-programme-immersive')
+        || document.documentElement.classList.contains('mobile-programme-immersive'));
     };
 
     document.addEventListener('fullscreenchange', handleFullscreenChange);
     document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
     handleFullscreenChange();
 
-    const autoRequestTimer = window.setTimeout(() => {
-      enterFullscreen();
-    }, 300);
+    enterFullscreen();
+
+    const retryTimers = [100, 500, 1200].map((delay) => window.setTimeout(() => {
+      if (!document.fullscreenElement && !document.documentElement.classList.contains('ios-programme-immersive')) {
+        enterFullscreen();
+      }
+    }, delay));
 
     const handleFirstGesture = () => {
       enterFullscreen();
@@ -329,12 +347,13 @@ function useProgrammeFullscreen() {
     document.addEventListener('keydown', handleFirstGesture, { once: true });
 
     return () => {
-      window.clearTimeout(autoRequestTimer);
+      retryTimers.forEach((timer) => window.clearTimeout(timer));
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
       document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
       document.removeEventListener('pointerdown', handleFirstGesture);
       document.removeEventListener('keydown', handleFirstGesture);
       document.documentElement.classList.remove('ios-programme-immersive');
+      document.documentElement.classList.remove('mobile-programme-immersive');
     };
   }, []);
 
