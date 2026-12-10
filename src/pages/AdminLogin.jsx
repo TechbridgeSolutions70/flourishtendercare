@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import useResponsive from '../hooks/useResponsive';
 import { Mail, KeyRound } from 'lucide-react';
-import { adminSignIn, getCurrentSession, supabase } from '../lib/supabaseClient';
+import { adminSignIn, getCurrentSession, isSupabaseConfigured, supabase } from '../lib/supabaseClient';
 import { useToast } from '../components/ToastProvider';
 import logoUrl from '../Public/logo/logo1.jpeg';
 
@@ -35,6 +35,11 @@ export default function AdminLogin() {
   };
 
   useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) {
+      setError('Admin login is unavailable. Configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY for this deployment.');
+      return undefined;
+    }
+
     const init = async () => {
       const result = await getCurrentSession();
       if (result.data?.session) {
@@ -53,6 +58,11 @@ export default function AdminLogin() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (!isSupabaseConfigured || !supabase) {
+      setError('Admin login is unavailable. Configure Supabase for this deployment.');
+      return;
+    }
+
     setLoading(true);
     setError('');
 
@@ -135,7 +145,7 @@ export default function AdminLogin() {
               </div>
             </label>
 
-            <button type="submit" style={styles.submit} className="admin-login-submit" disabled={loading}>
+            <button type="submit" style={styles.submit} className="admin-login-submit" disabled={loading || !isSupabaseConfigured}>
               {loading ? 'Signing in…' : 'Sign in'}
             </button>
 

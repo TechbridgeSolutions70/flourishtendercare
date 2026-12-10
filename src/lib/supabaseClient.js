@@ -2,18 +2,24 @@ import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+export const isSupabaseConfigured = Boolean(supabaseUrl?.trim() && supabaseAnonKey?.trim());
 
-// Create the Supabase client with persistent auth so admin sessions survive page reloads.
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-  auth: {
-    persistSession: true,
-    autoRefreshToken: true,
-  }
-});
+export const supabase = isSupabaseConfigured
+  ? createClient(supabaseUrl, supabaseAnonKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+      },
+    })
+  : null;
 
-const safeQuery = async (query) => {
+const safeQuery = async (runQuery) => {
   try {
-    const result = await query;
+    if (!supabase) {
+      throw new Error('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
+    }
+
+    const result = await runQuery(supabase);
     return result;
   } catch (error) {
     console.error('Supabase query failed:', error);
@@ -32,9 +38,9 @@ const convertKeysToSnakeCase = (obj) => {
   return result;
 };
 
-const saveRecord = async (table, payload) => safeQuery(
-  supabase.from(table).insert([{ ...payload, created_at: new Date().toISOString() }])
-);
+const saveRecord = async (table, payload) => safeQuery((client) => (
+  client.from(table).insert([{ ...payload, created_at: new Date().toISOString() }])
+));
 
 export async function saveSurveyResponse(payload) {
   const snakeCasePayload = convertKeysToSnakeCase(payload);
@@ -50,73 +56,79 @@ export async function saveTestimonial(payload) {
 }
 
 export async function publishTestimonial(id) {
-  return safeQuery(
-    supabase.from('parent_testimonials').update({ is_published: true }).eq('id', id).select().single()
-  );
+  return safeQuery((client) => (
+    client.from('parent_testimonials').update({ is_published: true }).eq('id', id).select().single()
+  ));
 }
 
 export async function fetchSurveyResponses() {
-  return safeQuery(
-    supabase.from('survey_responses').select('*').order('created_at', { ascending: false }).limit(100)
-  );
+  return safeQuery((client) => (
+    client.from('survey_responses').select('*').order('created_at', { ascending: false }).limit(100)
+  ));
 }
 
 export async function deleteSurveyResponse(id) {
-  return safeQuery(
-    supabase.from('survey_responses').delete().eq('id', id).single()
-  );
+  return safeQuery((client) => client.from('survey_responses').delete().eq('id', id).single());
 }
 
 export async function deleteSurveyResponses(ids) {
-  return safeQuery(
-    supabase.from('survey_responses').delete().in('id', ids)
-  );
+  return safeQuery((client) => client.from('survey_responses').delete().in('id', ids));
 }
 
 export async function deleteContactMessage(id) {
-  return safeQuery(
-    supabase.from('contact_messages').delete().eq('id', id).single()
-  );
+  return safeQuery((client) => client.from('contact_messages').delete().eq('id', id).single());
 }
 
 export async function deleteContactMessages(ids) {
-  return safeQuery(
-    supabase.from('contact_messages').delete().in('id', ids)
-  );
+  return safeQuery((client) => client.from('contact_messages').delete().in('id', ids));
 }
 
 export async function deleteTestimonial(id) {
-  return safeQuery(
-    supabase.from('parent_testimonials').delete().eq('id', id).single()
-  );
+  return safeQuery((client) => client.from('parent_testimonials').delete().eq('id', id).single());
 }
 
 export async function deleteTestimonials(ids) {
-  return safeQuery(
-    supabase.from('parent_testimonials').delete().in('id', ids)
-  );
+  return safeQuery((client) => client.from('parent_testimonials').delete().in('id', ids));
 }
 
 export async function fetchContactMessages() {
-  return safeQuery(
-    supabase.from('contact_messages').select('*').order('created_at', { ascending: false }).limit(100)
-  );
+  return safeQuery((client) => (
+    client.from('contact_messages').select('*').order('created_at', { ascending: false }).limit(100)
+  ));
 }
 
 export async function fetchTestimonials() {
-  return safeQuery(
-    supabase.from('parent_testimonials').select('*').order('created_at', { ascending: false }).limit(100)
-  );
+  return safeQuery((client) => (
+    client.from('parent_testimonials').select('*').order('created_at', { ascending: false }).limit(100)
+  ));
 }
 
 export function adminSignIn(email, password) {
+  if (!supabase) {
+    return Promise.resolve({
+      data: { user: null, session: null },
+      error: new Error('Admin sign-in is unavailable. Configure Supabase for this deployment.'),
+    });
+  }
+
   return supabase.auth.signInWithPassword({ email, password });
 }
 
 export function adminSignOut() {
+  if (!supabase) {
+    return Promise.resolve({ error: new Error('Supabase is not configured.') });
+  }
+
   return supabase.auth.signOut();
 }
 
 export function getCurrentSession() {
+  if (!supabase) {
+    return Promise.resolve({
+      data: { session: null },
+      error: new Error('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.'),
+    });
+  }
+
   return supabase.auth.getSession();
 }

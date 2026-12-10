@@ -13,15 +13,18 @@ import {
   fetchSurveyResponses,
   fetchTestimonials,
   getCurrentSession,
+  isSupabaseConfigured,
   publishTestimonial,
   supabase,
 } from '../lib/supabaseClient';
-import { Mail, FileText, MessageCircle, RefreshCw, LogOut, ShieldCheck, Menu } from 'lucide-react';
+import { Mail, FileText, MessageCircle, RefreshCw, LogOut, ShieldCheck, Menu, QrCode, Download } from 'lucide-react';
+import { QRCodeCanvas } from 'qrcode.react';
 import { useToast } from '../components/ToastProvider';
 import PrintHandler from '../components/PrintHandler';
 import logoUrl from '../Public/logo/logo1.jpeg';
 
 let hasShownSupabaseWarning = false;
+const CHRISTMAS_PROGRAMME_URL = 'https://flourishweb.vercel.app/christmass';
 
 const styles = {
   page: { minHeight: '100vh', padding: '1.25rem', background: 'var(--bg-app)', color: 'var(--text-main)' },
@@ -330,6 +333,7 @@ export default function AdminDashboard() {
   const [supabaseReady, setSupabaseReady] = useState(null);
   const [initialized, setInitialized] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const programmeQrCanvasRef = useRef(null);
 
   const refreshData = async () => {
     setLoading(true);
@@ -440,6 +444,12 @@ export default function AdminDashboard() {
   };
 
   useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) {
+      setSupabaseReady(false);
+      setInitialized(true);
+      return undefined;
+    }
+
     const init = async () => {
       const sessionResult = await getCurrentSession();
       setSupabaseReady(!sessionResult.error);
@@ -756,7 +766,69 @@ export default function AdminDashboard() {
     [contacts.length, surveys.length, testimonials.length]
   );
 
+  const dashboardTabs = useMemo(
+    () => [...tabDefinitions, { key: 'programme-qr', label: 'Programme QR' }],
+    [tabDefinitions]
+  );
+
   const renderTabContent = () => {
+    if (activeTab === 'programme-qr') {
+      return (
+        <section className="admin-dashboard-tab-panel">
+          <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <QrCode size={20} aria-hidden="true" />
+            Christmas Party QR code
+          </h3>
+          <p className="admin-dashboard-tab-description">
+            Scan this code to open the Christmas Party order of service.
+          </p>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem', marginTop: '1.25rem' }}>
+            <div
+              role="img"
+              aria-label="QR code for the Christmas Party programme"
+              style={{ padding: '0.75rem', background: '#fff', borderRadius: '12px', border: '1px solid var(--border-color)' }}
+            >
+              <QRCodeCanvas
+                ref={programmeQrCanvasRef}
+                value={CHRISTMAS_PROGRAMME_URL}
+                size={240}
+                level="H"
+                includeMargin
+                bgColor="#ffffff"
+                fgColor="#14532d"
+              />
+            </div>
+            <div style={{ display: 'grid', gap: '0.75rem', maxWidth: '360px' }}>
+              <strong>Programme link</strong>
+              <a href={CHRISTMAS_PROGRAMME_URL} target="_blank" rel="noreferrer">
+                {CHRISTMAS_PROGRAMME_URL}
+              </a>
+              <button
+                className="admin-action-btn"
+                style={{ ...styles.button, ...styles.primaryButton, display: 'inline-flex', alignItems: 'center', gap: '0.45rem', width: 'fit-content' }}
+                type="button"
+                onClick={() => {
+                  const canvas = programmeQrCanvasRef.current;
+                  if (!canvas) {
+                    addToast('The QR code is not ready yet. Please try again.', { type: 'error' });
+                    return;
+                  }
+
+                  const downloadLink = document.createElement('a');
+                  downloadLink.href = canvas.toDataURL('image/png');
+                  downloadLink.download = 'flourish-christmas-party-qr.png';
+                  downloadLink.click();
+                }}
+              >
+                <Download size={16} aria-hidden="true" />
+                Download QR code
+              </button>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
     if (activeTab === 'survey') {
       return (
         <section className="admin-dashboard-tab-panel">
@@ -1212,7 +1284,7 @@ export default function AdminDashboard() {
           </div>
 
           <div className="admin-dashboard-tabs">
-            {tabDefinitions.map((tab) => (
+            {dashboardTabs.map((tab) => (
               <button
                 key={tab.key}
                 type="button"
@@ -1220,7 +1292,7 @@ export default function AdminDashboard() {
                 onClick={() => setActiveTab(tab.key)}
               >
                 <span className="admin-dashboard-tab-label">{tab.label}</span>
-                <span className="admin-dashboard-tab-count">{tab.count}</span>
+                {tab.count !== undefined && <span className="admin-dashboard-tab-count">{tab.count}</span>}
               </button>
             ))}
           </div>
