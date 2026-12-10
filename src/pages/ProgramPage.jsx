@@ -350,9 +350,9 @@ function ProgrammeFullscreenControl() {
       className="programme-fullscreen-control"
       onClick={isFullscreen ? exitFullscreen : enterFullscreen}
       aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+      title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
     >
       {isFullscreen ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
-      <span>{isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}</span>
     </button>
   );
 }

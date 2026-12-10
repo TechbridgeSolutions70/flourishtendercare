@@ -7473,15 +7473,14 @@ html.ios-programme-immersive body {
 }
 
 html.ios-programme-immersive body {
-  position: fixed;
+  position: static;
   width: 100%;
-  inset: 0;
+  inset: auto;
 }
 
 html.ios-programme-immersive .program-page-shell {
-  height: 100dvh;
   min-height: 100dvh;
-  overflow-y: auto;
+  overflow-y: visible;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   padding-top: env(safe-area-inset-top);
@@ -7489,19 +7488,23 @@ html.ios-programme-immersive .program-page-shell {
 }
 
 html.ios-programme-immersive .programme-fullscreen-control {
-  bottom: calc(18px + env(safe-area-inset-bottom));
+  right: calc(10px + env(safe-area-inset-right));
+  bottom: auto;
+  top: calc(10px + env(safe-area-inset-top));
 }
 
 .programme-fullscreen-control {
   position: fixed;
-  right: 18px;
-  bottom: 92px;
+  right: calc(10px + env(safe-area-inset-right));
+  top: calc(10px + env(safe-area-inset-top));
+  bottom: auto;
   z-index: 10040;
+  width: 44px;
+  height: 44px;
   min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
   border: 1px solid rgba(17, 49, 78, 0.14);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.96);
@@ -7853,10 +7856,6 @@ html.ios-programme-immersive .programme-fullscreen-control {
 }
 
 @media (max-width: 700px) {
-  .programme-fullscreen-control {
-    bottom: 78px;
-  }
-
   .service-order-list {
     grid-template-columns: 1fr;
     gap: 10px;
