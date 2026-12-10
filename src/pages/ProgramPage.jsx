@@ -203,7 +203,7 @@ function OrderOfServicePage() {
             <TreePine className="program-event-tree" size={44} aria-hidden="true" />
           </div>
           <p className="eyebrow">Flourish Tendercare School</p>
-          <h1>Christmas Carol</h1>
+          <h1>Christmas Party</h1>
           <p>End-of-year celebration · Order of Service</p>
           <div className="program-event-meta">
             <span><CalendarDays size={17} /> Friday, 11 December 2026</span>
@@ -250,7 +250,7 @@ function ServiceItemPage({ item }) {
       <main className="program-page-main">
         <section className="program-detail-hero">
           <div className="program-detail-icon" aria-hidden="true"><ListOrdered size={30} /></div>
-          <p className="eyebrow">Christmas Carol · Item {itemNumber} of {serviceItems.length}</p>
+          <p className="eyebrow">Christmas Party · Item {itemNumber} of {serviceItems.length}</p>
           <h1>{item.title}</h1>
           {item.description && <p>{item.description}</p>}
           {item.presenter && <p>By {item.presenter}</p>}
@@ -316,7 +316,7 @@ function SongLyricsPage({ song }) {
       <main className="program-page-main">
         <section className="program-detail-hero">
           <div className="program-detail-icon" aria-hidden="true"><Music2 size={30} /></div>
-          <p className="eyebrow">Christmas Carol · Song lyrics</p>
+          <p className="eyebrow">Christmas Party · Song lyrics</p>
           <h1>{song.title}</h1>
         </section>
 
@@ -374,7 +374,7 @@ function NotFoundPage() {
   return (
     <div className="page-shell program-page-shell">
       <main className="program-not-found">
-        <p className="eyebrow">Christmas Carol</p>
+        <p className="eyebrow">Christmas Party</p>
         <h1>We could not find that page</h1>
         <a className="btn btn-primary" href="/chrismtmas"><ArrowLeft size={18} /> Go back home</a>
       </main>
