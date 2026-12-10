@@ -796,6 +796,7 @@ export default function AdminDashboard() {
                 includeMargin
                 bgColor="#ffffff"
                 fgColor="#14532d"
+                imageSettings={{ src: logoUrl, width: 48, height: 48, excavate: true }}
               />
             </div>
             <div style={{ display: 'grid', gap: '0.75rem', maxWidth: '360px' }}>

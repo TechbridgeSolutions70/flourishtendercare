@@ -1,5 +1,25 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, CalendarDays, Clock3, Home, ListOrdered, MapPin, Music2, TreePine } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Cake,
+  CalendarDays,
+  Clock3,
+  Gift,
+  Heart,
+  Home,
+  ListOrdered,
+  MapPin,
+  MessageCircle,
+  Mic,
+  MoonStar,
+  Music2,
+  PartyPopper,
+  Sparkles,
+  Star,
+  TreePine,
+} from 'lucide-react';
 import schoolLogo from '../Public/logo/logo1.jpeg';
 
 const songs = {
@@ -129,7 +149,7 @@ const serviceItems = [
   },
   { slug: 'drama', title: 'Drama', description: 'The Light in Me' },
   { slug: 'hymn-2', title: 'Hymn 2', songs: ['silent-night'] },
-  { slug: 'christmas-message', title: 'Christmas Message', presenter: 'School Daddy' },
+  { slug: 'christmas-message', title: 'Christmas Message', presenter: 'School Mommy' },
   {
     slug: 'mass-choir-medley-3',
     title: 'Mass Choir Medley 3',
@@ -141,6 +161,59 @@ const serviceItems = [
   { slug: 'vote-of-thanks', title: 'Vote of Thanks', presenter: 'School Mummy' },
   { slug: 'closing-prayer', title: 'Closing Prayer / Benediction' },
 ];
+
+const serviceIllustrations = {
+  'opening-prayer': {
+    icon: Heart,
+    accentIcon: Sparkles,
+    caption: 'A quiet moment to come together in prayer.',
+  },
+  'welcome-address': {
+    icon: MessageCircle,
+    accentIcon: Star,
+    caption: 'A warm welcome to everyone joining the celebration.',
+  },
+  'jingle-bell-parade': {
+    icon: PartyPopper,
+    accentIcon: Music2,
+    caption: 'A festive entrance to kick off the celebration.',
+  },
+  'choreography-dance': {
+    icon: Music2,
+    accentIcon: Sparkles,
+    caption: 'A joyful dance performance for the school community.',
+  },
+  drama: {
+    icon: Mic,
+    accentIcon: Star,
+    caption: 'A stage moment bringing The Light in Me to life.',
+  },
+  'christmas-message': {
+    icon: BookOpen,
+    accentIcon: Sparkles,
+    caption: 'A special Christmas message for the school community.',
+  },
+  'cake-cutting': {
+    icon: Cake,
+    accentIcon: Star,
+    caption: 'Gathering around for the Christmas cake-cutting.',
+  },
+  'santa-surprise': {
+    icon: Gift,
+    accentIcon: Sparkles,
+    caption: 'A festive surprise as gifts are shared.',
+  },
+  'vote-of-thanks': {
+    icon: Heart,
+    accentIcon: Star,
+    caption: 'A moment to appreciate everyone who made today special.',
+  },
+  'closing-prayer': {
+    icon: MoonStar,
+    accentIcon: Sparkles,
+    caption: 'Closing the celebration with a prayer and blessing.',
+  },
+};
 
 function getRoute() {
   const match = window.location.pathname.match(
@@ -281,6 +354,8 @@ function ServiceItemPage({ item }) {
               </ol>
             </section>
           )}
+
+          {!item.reading && !item.songs?.length && <ServiceMomentIllustration item={item} />}
         </div>
 
         <div className="service-detail-actions">
@@ -299,6 +374,35 @@ function ServiceItemPage({ item }) {
 
       <ProgramBottomNav contentHref="#service-content" />
     </div>
+  );
+}
+
+function ServiceMomentIllustration({ item }) {
+  const illustration = serviceIllustrations[item.slug];
+  if (!illustration) return null;
+
+  const MainIcon = illustration.icon;
+  const AccentIcon = illustration.accentIcon;
+
+  return (
+    <section className="service-moment-illustration" aria-label={`${item.title} illustration`}>
+      <div className="service-illustration-scene" aria-hidden="true">
+        <span className="service-illustration-orbit" />
+        <span className="service-illustration-icon service-illustration-icon--main">
+          <MainIcon size={58} strokeWidth={1.7} />
+        </span>
+        <span className="service-illustration-icon service-illustration-icon--accent">
+          <AccentIcon size={27} strokeWidth={1.8} />
+        </span>
+        <span className="service-illustration-icon service-illustration-icon--star">
+          <Star size={19} fill="currentColor" />
+        </span>
+      </div>
+      <div className="service-illustration-copy">
+        <strong>{item.title}</strong>
+        <p>{illustration.caption}</p>
+      </div>
+    </section>
   );
 }
 
