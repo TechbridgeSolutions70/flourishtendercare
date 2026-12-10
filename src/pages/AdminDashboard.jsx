@@ -807,6 +807,15 @@ export default function AdminDashboard() {
               <a href={CHRISTMAS_PROGRAMME_URL} target="_blank" rel="noreferrer">
                 {CHRISTMAS_PROGRAMME_URL}
               </a>
+              <a
+                className="admin-action-btn"
+                style={{ ...styles.button, ...styles.primaryButton, display: 'inline-flex', alignItems: 'center', gap: '0.45rem', width: 'fit-content', textDecoration: 'none' }}
+                href="/download/christmas-party-order-of-program.pdf"
+                download
+              >
+                <Download size={16} aria-hidden="true" />
+                Download PDF
+              </a>
               <button
                 className="admin-action-btn"
                 style={{ ...styles.button, ...styles.primaryButton, display: 'inline-flex', alignItems: 'center', gap: '0.45rem', width: 'fit-content' }}

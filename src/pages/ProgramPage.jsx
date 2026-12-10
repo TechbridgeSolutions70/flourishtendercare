@@ -97,7 +97,13 @@ const songs = {
   'arabataribiti': { title: 'Arabataribiti', lyrics: null },
   'oba-ni-jesu': { title: 'Oba Ni Jesu', lyrics: null },
   'okan-mi-korin-yin': { title: "Okan Mi K'orin Yin", lyrics: null },
-  'feliz-navidad': { title: 'Feliz Navidad', lyrics: null },
+  'feliz-navidad': {
+    title: 'Feliz Navidad',
+    lyrics: null,
+    sourceUrl: 'https://genius.com/Jose-feliciano-feliz-navidad-lyrics',
+    sourceLabel: 'View the licensed lyrics reference',
+    alternativeSlug: 'deck-the-halls',
+  },
 };
 
 const serviceItems = [
@@ -500,7 +506,19 @@ function LyricsUnavailable({ song }) {
   return (
     <section className="program-highlights lyrics-unavailable">
       <h2>{song.title} · Lyrics</h2>
-      <p>Please use the school-approved song sheet for this song’s lyrics.</p>
+      <p>The full lyrics are copyright-protected. Please use the school-approved song sheet for this performance.</p>
+      {song.sourceUrl && (
+        <p>
+          <a href={song.sourceUrl} target="_blank" rel="noreferrer">{song.sourceLabel}</a>
+        </p>
+      )}
+      {song.alternativeSlug && (
+        <p>
+          <a href={`/chrismtmas/song/${song.alternativeSlug}`}>
+            View the freely reusable public-domain “Deck the Halls” lyrics
+          </a>
+        </p>
+      )}
     </section>
   );
 }
