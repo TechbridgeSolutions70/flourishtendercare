@@ -855,6 +855,108 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.6;
 }
 
+.programme-qr-panel {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+}
+
+.programme-qr-poster {
+  width: min(100%, 720px);
+  min-height: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2.25rem;
+  text-align: center;
+  background: #fff;
+  color: #14532d;
+  border: 1px solid #d8e5dc;
+  border-radius: 12px;
+}
+
+.programme-qr-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #14532d;
+}
+
+.programme-qr-brand img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.programme-qr-brand p,
+.programme-qr-poster h1,
+.programme-qr-instruction,
+.programme-qr-tagline {
+  margin: 0;
+}
+
+.programme-qr-brand p {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.programme-qr-poster h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.programme-qr-instruction {
+  max-width: 560px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.programme-qr-code {
+  width: min(68vw, 460px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: #fff;
+  border: 2px solid #14532d;
+}
+
+.programme-qr-code canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.programme-qr-tagline {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.programme-qr-actions {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  width: min(100%, 720px);
+}
+
+@media (max-width: 768px) {
+  .programme-qr-poster {
+    min-height: 620px;
+    padding: 1.25rem;
+  }
+
+  .programme-qr-brand {
+    flex-direction: column;
+  }
+
+  .programme-qr-code {
+    width: min(78vw, 460px);
+  }
+}
+
 @media (max-width: 768px) {
   .dashboard-stats-grid { display: none; }
 }
@@ -1977,6 +2079,44 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media print {
+  .programme-qr-panel {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 12mm !important;
+    background: #fff !important;
+  }
+
+  .programme-qr-poster {
+    width: 186mm !important;
+    height: 273mm !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    padding: 10mm !important;
+    gap: 8mm !important;
+    border: 0 !important;
+  }
+
+  .programme-qr-code {
+    width: 135mm !important;
+    height: 135mm !important;
+  }
+
+  .programme-qr-instruction {
+    font-size: 18pt !important;
+  }
+
+  .programme-qr-tagline,
+  .programme-qr-brand p {
+    font-size: 14pt !important;
+  }
+
+  .programme-qr-actions {
+    display: none !important;
+  }
+
   .admin-print-layout {
     display: block !important;
   }

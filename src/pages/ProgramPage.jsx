@@ -158,7 +158,24 @@ const serviceItems = [
   { slug: 'cake-cutting', title: 'Cutting of Cake' },
   { slug: 'santa-surprise', title: 'Santa Surprise', description: 'Sharing of Gifts' },
   { slug: 'feliz-navidad', title: 'Feliz Navidad', presenter: 'All Pupils', description: 'Closing performance', songs: ['feliz-navidad'] },
-  { slug: 'vote-of-thanks', title: 'Vote of Thanks', presenter: 'School Mummy' },
+  {
+    slug: 'vote-of-thanks',
+    title: 'Vote of Thanks',
+    presenter: 'School Mummy',
+    voteOfThanks: [
+      'Good day, dear parents, our wonderful children, distinguished guests and friends of Flourish TenderCare School.',
+      'What a beautiful and memorable celebration we have had today!',
+      'On behalf of the management and staff of Flourish TenderCare School, I sincerely appreciate everyone who has made today’s celebration a success.',
+      'To our adorable parents, thank you for your love, encouragement, generosity and unwavering support. Your contributions, gifts, presence and commitment mean so much to us. We do not take your partnership for granted.',
+      'To our amazing staff, thank you for your dedication, hard work and commitment to making this celebration memorable for our children.',
+      'And to our dear adorables, you are the reason we celebrate! Thank you for bringing so much joy, laughter and excitement to today.',
+      'To everyone who contributed in one way or another, we say a big THANK YOU!',
+      'As we bring today’s celebration to a close, may God bless every family represented here and replenish every hand that has given.',
+      'Thank you for being part of the Flourish TenderCare family. We look forward to an even more fruitful and beautiful year together.',
+      'God bless you all, and Merry Christmas!',
+      'Flourish TenderCare School\nNurturing for greatness.',
+    ],
+  },
   { slug: 'closing-prayer', title: 'Closing Prayer / Benediction' },
 ];
 
@@ -265,7 +282,7 @@ function OrderOfServicePage() {
     <div className="page-shell program-page-shell">
       <header className="program-page-header">
         <span className="program-header-home">Christmas celebration</span>
-        <span className="program-all-link">Order of Service</span>
+        <span className="program-all-link">Order of Program</span>
       </header>
 
       <main className="program-page-main">
@@ -277,7 +294,7 @@ function OrderOfServicePage() {
           </div>
           <p className="eyebrow">Flourish Tendercare School</p>
           <h1>Christmas Party</h1>
-          <p>End-of-year celebration · Order of Service</p>
+          <p>End-of-year celebration · Order of Program</p>
           <div className="program-event-meta">
             <span><CalendarDays size={17} /> Friday, 11 December 2026</span>
             <span><Clock3 size={17} /> 12 pm</span>
@@ -313,11 +330,11 @@ function ServiceItemPage({ item }) {
   return (
     <div className="page-shell program-page-shell">
       <header className="program-page-header">
-        <a className="program-back-link" href="/chrismtmas" aria-label="Back to order of service">
+        <a className="program-back-link" href="/chrismtmas" aria-label="Back to order of program">
           <ArrowLeft size={19} />
           <span>Go back home</span>
         </a>
-        <span className="program-all-link">Order of Service</span>
+        <span className="program-all-link">Order of Program</span>
       </header>
 
       <main className="program-page-main">
@@ -355,7 +372,21 @@ function ServiceItemPage({ item }) {
             </section>
           )}
 
-          {!item.reading && !item.songs?.length && <ServiceMomentIllustration item={item} />}
+          {item.voteOfThanks && (
+            <section className="program-highlights vote-of-thanks-speech" aria-label="Vote of Thanks">
+              <h2>VOTE OF THANKS</h2>
+              {item.voteOfThanks.slice(0, -1).map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <p className="vote-of-thanks-signoff">
+                Flourish TenderCare School
+                <br />
+                Nurturing for greatness.
+              </p>
+            </section>
+          )}
+
+          {!item.reading && !item.songs?.length && !item.voteOfThanks && <ServiceMomentIllustration item={item} />}
         </div>
 
         <div className="service-detail-actions">

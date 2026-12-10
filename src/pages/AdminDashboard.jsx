@@ -774,36 +774,48 @@ export default function AdminDashboard() {
   const renderTabContent = () => {
     if (activeTab === 'programme-qr') {
       return (
-        <section className="admin-dashboard-tab-panel">
-          <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <QrCode size={20} aria-hidden="true" />
-            Christmas Party QR code
-          </h3>
-          <p className="admin-dashboard-tab-description">
-            Scan this code to open the Christmas Party order of service.
-          </p>
-          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem', marginTop: '1.25rem' }}>
+        <section className="admin-dashboard-tab-panel programme-qr-panel">
+          <div className="programme-qr-poster">
+            <div className="programme-qr-brand">
+              <img src={logoUrl} alt="Flourish TenderCare School logo" />
+              <p>Flourish TenderCare School</p>
+            </div>
+            <h1>Christmas Party</h1>
+            <p className="programme-qr-instruction">
+              Kindly scan this code to access the Christmas Party Order of Program
+            </p>
             <div
+              className="programme-qr-code"
               role="img"
-              aria-label="QR code for the Christmas Party programme"
-              style={{ padding: '0.75rem', background: '#fff', borderRadius: '12px', border: '1px solid var(--border-color)' }}
+              aria-label="QR code for the Christmas Party Order of Program"
             >
               <QRCodeCanvas
                 ref={programmeQrCanvasRef}
                 value={CHRISTMAS_PROGRAMME_URL}
-                size={240}
+                size={900}
                 level="H"
                 includeMargin
                 bgColor="#ffffff"
                 fgColor="#14532d"
-                imageSettings={{ src: logoUrl, width: 48, height: 48, excavate: true }}
+                imageSettings={{ src: logoUrl, width: 180, height: 180, excavate: true }}
               />
             </div>
-            <div style={{ display: 'grid', gap: '0.75rem', maxWidth: '360px' }}>
+            <p className="programme-qr-tagline">Nurturing for greatness.</p>
+          </div>
+          <div className="programme-qr-actions">
               <strong>Programme link</strong>
               <a href={CHRISTMAS_PROGRAMME_URL} target="_blank" rel="noreferrer">
                 {CHRISTMAS_PROGRAMME_URL}
               </a>
+              <button
+                className="admin-action-btn"
+                style={{ ...styles.button, ...styles.primaryButton, display: 'inline-flex', alignItems: 'center', gap: '0.45rem', width: 'fit-content' }}
+                type="button"
+                onClick={() => window.print()}
+              >
+                <FileText size={16} aria-hidden="true" />
+                Print / Save as PDF
+              </button>
               <button
                 className="admin-action-btn"
                 style={{ ...styles.button, ...styles.primaryButton, display: 'inline-flex', alignItems: 'center', gap: '0.45rem', width: 'fit-content' }}
@@ -824,7 +836,6 @@ export default function AdminDashboard() {
                 <Download size={16} aria-hidden="true" />
                 Download QR code
               </button>
-            </div>
           </div>
         </section>
       );
