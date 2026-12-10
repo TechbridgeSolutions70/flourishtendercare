@@ -11,6 +11,8 @@ import {
   Home,
   ListOrdered,
   MapPin,
+  Maximize2,
+  Minimize2,
   MessageCircle,
   Mic,
   MoonStar,
@@ -249,25 +251,134 @@ function getRoute() {
   return { type: 'service-item', slug: match[1].toLowerCase() };
 }
 
+function useProgrammeFullscreen() {
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const isIOSDevice = typeof navigator !== 'undefined' && (
+    /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  );
+
+  const enterFullscreen = async () => {
+    if (typeof document === 'undefined') return;
+
+    const root = document.documentElement;
+
+    if (isIOSDevice) {
+      root.classList.add('ios-programme-immersive');
+      setIsFullscreen(true);
+      window.setTimeout(() => {
+        window.scrollTo(0, 1);
+      }, 50);
+      return;
+    }
+
+    if (document.fullscreenElement) {
+      setIsFullscreen(true);
+      return;
+    }
+
+    const requestFullscreen = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!requestFullscreen) return;
+
+    try {
+      await requestFullscreen.call(root);
+    } catch {
+      // Browsers may require a user gesture; the floating control remains available.
+    }
+  };
+
+  const exitFullscreen = async () => {
+    if (typeof document === 'undefined') return;
+
+    const root = document.documentElement;
+
+    if (isIOSDevice) {
+      root.classList.remove('ios-programme-immersive');
+      setIsFullscreen(false);
+      return;
+    }
+
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!document.fullscreenElement || !exit) return;
+
+    try {
+      await exit.call(document);
+    } catch {
+      // Ignore browsers that reject the exit request.
+    }
+  };
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement) || document.documentElement.classList.contains('ios-programme-immersive'));
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+    handleFullscreenChange();
+
+    const autoRequestTimer = window.setTimeout(() => {
+      enterFullscreen();
+    }, 300);
+
+    const handleFirstGesture = () => {
+      enterFullscreen();
+    };
+
+    document.addEventListener('pointerdown', handleFirstGesture, { once: true });
+    document.addEventListener('keydown', handleFirstGesture, { once: true });
+
+    return () => {
+      window.clearTimeout(autoRequestTimer);
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
+      document.removeEventListener('pointerdown', handleFirstGesture);
+      document.removeEventListener('keydown', handleFirstGesture);
+      document.documentElement.classList.remove('ios-programme-immersive');
+    };
+  }, []);
+
+  return { isFullscreen, enterFullscreen, exitFullscreen };
+}
+
+function ProgrammeFullscreenControl() {
+  const { isFullscreen, enterFullscreen, exitFullscreen } = useProgrammeFullscreen();
+
+  return (
+    <button
+      type="button"
+      className="programme-fullscreen-control"
+      onClick={isFullscreen ? exitFullscreen : enterFullscreen}
+      aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+    >
+      {isFullscreen ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
+      <span>{isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}</span>
+    </button>
+  );
+}
+
 function ProgramPage() {
   const route = getRoute();
+  let page;
 
   if (route.type === 'order') {
-    return <OrderOfServicePage />;
-  }
-
-  if (route.type === 'song') {
+    page = <OrderOfServicePage />;
+  } else if (route.type === 'song') {
     const song = songs[route.slug];
-    if (song) return <SongLyricsPage song={song} />;
-    return <NotFoundPage />;
-  }
-
-  if (route.type === 'service-item') {
+    page = song ? <SongLyricsPage song={song} /> : <NotFoundPage />;
+  } else if (route.type === 'service-item') {
     const item = serviceItems.find((serviceItem) => serviceItem.slug === route.slug);
-    if (item) return <ServiceItemPage item={item} />;
+    page = item ? <ServiceItemPage item={item} /> : <NotFoundPage />;
+  } else {
+    page = <NotFoundPage />;
   }
 
-  return <NotFoundPage />;
+  return (
+    <>
+      {page}
+      <ProgrammeFullscreenControl />
+    </>
+  );
 }
 
 function OrderOfServicePage() {
