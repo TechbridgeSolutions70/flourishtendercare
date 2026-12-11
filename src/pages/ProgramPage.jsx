@@ -126,7 +126,24 @@ const serviceItems = [
       { verse: '6', text: 'For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.' },
     ],
   },
-  { slug: 'welcome-address', title: 'Welcome Address', presenter: 'Mrs Dungvwah' },
+  {
+    slug: 'welcome-address',
+    title: 'Welcome Address',
+    presenter: 'Mrs Dungvwah',
+    welcomeAddress: [
+      'Flourish TenderCare School Christmas and End-of-Year Party 2026',
+      'Good afternoon, our dear parents, wonderful children, distinguished guests and friends of Flourish TenderCare School!',
+      'It gives me great joy to welcome you all to our 2026 Christmas and End-of-Year Party!',
+      'First, we give God all the glory for His faithfulness throughout the year. We have watched our children learn, grow, overcome challenges and achieve beautiful milestones. What a blessing it is to see how far they have come!',
+      'To our dear parents, thank you for your trust, support and partnership. We truly appreciate you.',
+      'To our amazing teachers and staff, thank you for your dedication, patience and hard work.',
+      "And to our adorable children, today is your day! You have worked hard, and now it's time to relax, dance, play, laugh and have lots of fun. We are so proud of you!",
+      'At Flourish TenderCare School, we are committed not just to educating children but to nurturing them for greatness.',
+      "So, everyone, get ready for a wonderful celebration. Let's make beautiful memories together!",
+      'Once again, you are warmly welcome. Have a fantastic celebration, a Merry Christmas and a prosperous New Year in advance!',
+      'God bless you all!',
+    ],
+  },
   { slug: 'jingle-bell-parade', title: 'Jingle Bell Parade', description: 'Adorable Entrance' },
   {
     slug: 'mass-choir-medley-1',
@@ -597,7 +614,18 @@ function ServiceItemPage({ item }) {
             </section>
           )}
 
-          {!item.reading && !item.songs?.length && !item.voteOfThanks && <ServiceMomentIllustration item={item} />}
+          {item.welcomeAddress && (
+            <section className="program-highlights welcome-address-speech" aria-label="Welcome Address">
+              <h2>WELCOME ADDRESS</h2>
+              {item.welcomeAddress.map((paragraph, index) => (
+                <p key={paragraph} className={index === 0 || index === item.welcomeAddress.length - 1 ? 'welcome-address-emphasis' : undefined}>
+                  {paragraph}
+                </p>
+              ))}
+            </section>
+          )}
+
+          {!item.reading && !item.songs?.length && !item.voteOfThanks && !item.welcomeAddress && <ServiceMomentIllustration item={item} />}
         </div>
 
         <div className="service-detail-actions">

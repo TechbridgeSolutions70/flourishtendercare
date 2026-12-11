@@ -7420,6 +7420,16 @@ main > .section:first-child {
   font-weight: 800;
 }
 
+.welcome-address-speech p {
+  line-height: 1.8;
+}
+
+.welcome-address-speech .welcome-address-emphasis {
+  color: #17613a;
+  font-weight: 800;
+  text-align: center;
+}
+
 .program-classes {
   display: flex;
   justify-content: space-between;
