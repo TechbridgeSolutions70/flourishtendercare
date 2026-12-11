@@ -7139,6 +7139,170 @@ main > .section:first-child {
   font-weight: 700;
 }
 
+.christmas-home-main {
+  width: 100%;
+  max-width: none;
+  padding: 0 0 72px;
+}
+
+.christmas-carousel {
+  position: relative;
+  height: clamp(520px, 72vh, 680px);
+  min-height: 520px;
+  overflow: hidden;
+  background: #12361f;
+}
+
+.christmas-carousel-slide {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 700ms ease, transform 5.5s ease;
+}
+
+.christmas-carousel-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.christmas-carousel-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 35, 21, 0.78) 0%, rgba(7, 35, 21, 0.42) 52%, rgba(7, 35, 21, 0.12) 100%),
+    linear-gradient(0deg, rgba(7, 35, 21, 0.48), transparent 55%);
+}
+
+.christmas-carousel-content {
+  position: absolute;
+  z-index: 2;
+  left: clamp(24px, 8vw, 110px);
+  bottom: clamp(58px, 12vh, 110px);
+  max-width: 620px;
+  color: #fff;
+}
+
+.christmas-carousel-logo {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 14px;
+  border: 2px solid rgba(255, 223, 128, 0.9);
+  border-radius: 18px;
+  background: #fff;
+  object-fit: contain;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+}
+
+.christmas-carousel-eyebrow,
+.christmas-carousel-copy,
+.christmas-carousel-content h1 {
+  margin: 0;
+}
+
+.christmas-carousel-eyebrow {
+  color: #ffdf80;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.christmas-carousel-content h1 {
+  max-width: 580px;
+  margin: 8px 0 10px;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.christmas-carousel-copy {
+  max-width: 480px;
+  font-size: clamp(1rem, 2vw, 1.28rem);
+  line-height: 1.5;
+}
+
+.christmas-carousel-cta {
+  width: fit-content;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 223, 128, 0.7);
+  border-radius: 999px;
+  background: #b51f2b;
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(65, 12, 18, 0.28);
+  font-weight: 800;
+}
+
+.christmas-carousel-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  border-radius: 50%;
+  background: rgba(7, 35, 21, 0.42);
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.christmas-carousel-arrow.previous { left: 22px; }
+.christmas-carousel-arrow.next { right: 22px; }
+
+.christmas-carousel-dots {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 22px;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.christmas-carousel-dots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  transition: width 180ms ease, background 180ms ease;
+}
+
+.christmas-carousel-dots button.active {
+  width: 30px;
+  background: #ffdf80;
+}
+
+.christmas-program-list {
+  width: min(calc(100% - 40px), 1000px);
+  margin: 0 auto;
+  padding: 48px 0 20px;
+  scroll-margin-top: 220px;
+}
+
+.christmas-program-list-heading {
+  text-align: center;
+}
+
+.christmas-program-list-heading .eyebrow { color: #17613a; }
+
+.christmas-program-list-heading h2 {
+  margin: 6px 0 18px;
+  color: #0d4e2e;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+}
+
 .christmas-order-hero {
   position: sticky;
   top: 76px;
@@ -7329,6 +7493,49 @@ main > .section:first-child {
 }
 
 @media (max-width: 700px) {
+  .christmas-home-main {
+    width: 100%;
+    padding-bottom: 108px;
+  }
+
+  .christmas-carousel {
+    height: 68vh;
+    min-height: 460px;
+  }
+
+  .christmas-carousel-shade {
+    background: linear-gradient(0deg, rgba(7, 35, 21, 0.82), rgba(7, 35, 21, 0.12) 75%);
+  }
+
+  .christmas-carousel-content {
+    left: 20px;
+    right: 20px;
+    bottom: 72px;
+  }
+
+  .christmas-carousel-logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .christmas-carousel-content h1 {
+    max-width: 310px;
+    font-size: clamp(2.1rem, 11vw, 3.2rem);
+  }
+
+  .christmas-carousel-copy {
+    max-width: 330px;
+  }
+
+  .christmas-carousel-arrow { display: none; }
+
+  .christmas-carousel-dots { bottom: 28px; }
+
+  .christmas-program-list {
+    width: calc(100% - 32px);
+    padding-top: 36px;
+  }
+
   .program-page-header {
     width: 100%;
     min-height: 48px;
