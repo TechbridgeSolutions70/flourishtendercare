@@ -7539,10 +7539,20 @@ main > .section:first-child {
 
   .christmas-carousel-copy {
     max-width: 330px;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 
   .christmas-carousel-description {
     max-width: 330px;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 
   .christmas-carousel-arrow {
