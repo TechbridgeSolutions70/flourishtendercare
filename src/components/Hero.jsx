@@ -14,9 +14,12 @@ function Hero() {
   }, []);
 
   useEffect(() => {
-    const nextPhoto = new Image();
-    nextPhoto.src = getChristmasPhotoUrl(christmasPhotos[(current + 1) % christmasPhotos.length]);
-  }, [current]);
+    christmasPhotos.forEach((photo) => {
+      const image = new Image();
+      image.decoding = 'async';
+      image.src = getChristmasPhotoUrl(photo);
+    });
+  }, []);
 
   const showPrevious = () => {
     setCurrent((index) => (index - 1 + christmasPhotos.length) % christmasPhotos.length);

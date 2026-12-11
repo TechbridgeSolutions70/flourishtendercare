@@ -458,18 +458,6 @@ function ChristmasCarousel() {
       <button type="button" className="christmas-carousel-arrow next" onClick={showNext} aria-label="Next Christmas wish">
         <ArrowRight size={22} />
       </button>
-      <div className="christmas-carousel-dots" aria-label="Choose Christmas wish">
-        {christmasCarouselSlides.map((carouselSlide, index) => (
-          <button
-            type="button"
-            key={carouselSlide.title}
-            className={index === activeSlide ? 'active' : ''}
-            onClick={() => setActiveSlide(index)}
-            aria-label={`Show Christmas wish ${index + 1}`}
-            aria-current={index === activeSlide ? 'true' : undefined}
-          />
-        ))}
-      </div>
     </section>
   );
 }

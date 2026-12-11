@@ -7259,35 +7259,6 @@ main > .section:first-child {
 .christmas-carousel-arrow.previous { left: 22px; }
 .christmas-carousel-arrow.next { right: 22px; }
 
-.christmas-carousel-dots {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  bottom: 94px;
-  display: flex;
-  gap: 8px;
-  max-width: calc(100% - 32px);
-  overflow-x: auto;
-  transform: translateX(-50%);
-}
-
-.christmas-carousel-dots button {
-  width: 9px;
-  height: 9px;
-  flex: 0 0 auto;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.38);
-  cursor: pointer;
-  transition: width 180ms ease, background 180ms ease;
-}
-
-.christmas-carousel-dots button.active {
-  width: 30px;
-  background: #ffdf80;
-}
-
 .christmas-program-list {
   width: min(calc(100% - 40px), 1000px);
   margin: 0 auto;
@@ -7562,9 +7533,11 @@ main > .section:first-child {
     max-width: 330px;
   }
 
-  .christmas-carousel-arrow { display: none; }
-
-  .christmas-carousel-dots { bottom: 96px; }
+  .christmas-carousel-arrow {
+    display: grid;
+    width: 38px;
+    height: 38px;
+  }
 
   .christmas-program-list {
     width: calc(100% - 32px);
