@@ -24,7 +24,7 @@ import PrintHandler from '../components/PrintHandler';
 import logoUrl from '../Public/logo/logo1.jpeg';
 
 let hasShownSupabaseWarning = false;
-const CHRISTMAS_PROGRAMME_URL = 'https://flourishweb.vercel.app/christmass?fullscreen=1';
+const CHRISTMAS_PROGRAMME_URL = 'https://flourishweb.vercel.app/christmass';
 
 const styles = {
   page: { minHeight: '100vh', padding: '1.25rem', background: 'var(--bg-app)', color: 'var(--text-main)' },

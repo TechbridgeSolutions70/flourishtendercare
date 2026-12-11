@@ -259,127 +259,51 @@ function getRoute() {
   return { type: 'service-item', slug: match[1].toLowerCase() };
 }
 
-function useProgrammeFullscreen() {
-  const [isFullscreen, setIsFullscreen] = useState(false);
+function useProgrammeImmersiveView() {
+  const [isImmersive, setIsImmersive] = useState(false);
   const isIOSDevice = typeof navigator !== 'undefined' && (
     /iPad|iPhone|iPod/.test(navigator.userAgent)
     || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
   );
 
-  const enterFullscreen = async () => {
-    if (typeof document === 'undefined') return;
-
+  const enterImmersiveView = () => {
     const root = document.documentElement;
-
-    if (isIOSDevice) {
-      root.classList.add('ios-programme-immersive');
-      setIsFullscreen(true);
-      window.setTimeout(() => {
-        window.scrollTo(0, 1);
-      }, 50);
-      return;
-    }
-
-    if (document.fullscreenElement) {
-      setIsFullscreen(true);
-      return;
-    }
-
-    const requestFullscreen = root.requestFullscreen || root.webkitRequestFullscreen;
-    if (!requestFullscreen) {
-      root.classList.add('mobile-programme-immersive');
-      setIsFullscreen(true);
-      return;
-    }
-
-    try {
-      await requestFullscreen.call(root);
-      root.classList.remove('mobile-programme-immersive');
-    } catch {
-      root.classList.add('mobile-programme-immersive');
-      setIsFullscreen(true);
-    }
+    root.classList.toggle('ios-programme-immersive', isIOSDevice);
+    root.classList.toggle('mobile-programme-immersive', !isIOSDevice);
+    setIsImmersive(true);
   };
 
-  const exitFullscreen = async () => {
-    if (typeof document === 'undefined') return;
-
+  const exitImmersiveView = () => {
     const root = document.documentElement;
-
-    if (isIOSDevice) {
-      root.classList.remove('ios-programme-immersive');
-      root.classList.remove('mobile-programme-immersive');
-      setIsFullscreen(false);
-      return;
-    }
-
+    root.classList.remove('ios-programme-immersive');
     root.classList.remove('mobile-programme-immersive');
-
-    const exit = document.exitFullscreen || document.webkitExitFullscreen;
-    if (!document.fullscreenElement || !exit) {
-      setIsFullscreen(false);
-      return;
-    }
-
-    try {
-      await exit.call(document);
-    } catch {
-      // Ignore browsers that reject the exit request.
-    }
+    setIsImmersive(false);
   };
 
   useEffect(() => {
-    const handleFullscreenChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement)
-        || document.documentElement.classList.contains('ios-programme-immersive')
-        || document.documentElement.classList.contains('mobile-programme-immersive'));
-    };
-
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
-    handleFullscreenChange();
-
-    enterFullscreen();
-
-    const retryTimers = [100, 500, 1200].map((delay) => window.setTimeout(() => {
-      if (!document.fullscreenElement && !document.documentElement.classList.contains('ios-programme-immersive')) {
-        enterFullscreen();
-      }
-    }, delay));
-
-    const handleFirstGesture = () => {
-      enterFullscreen();
-    };
-
-    document.addEventListener('pointerdown', handleFirstGesture, { once: true });
-    document.addEventListener('keydown', handleFirstGesture, { once: true });
+    enterImmersiveView();
 
     return () => {
-      retryTimers.forEach((timer) => window.clearTimeout(timer));
-      document.removeEventListener('fullscreenchange', handleFullscreenChange);
-      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
-      document.removeEventListener('pointerdown', handleFirstGesture);
-      document.removeEventListener('keydown', handleFirstGesture);
       document.documentElement.classList.remove('ios-programme-immersive');
       document.documentElement.classList.remove('mobile-programme-immersive');
     };
   }, []);
 
-  return { isFullscreen, enterFullscreen, exitFullscreen };
+  return { isImmersive, enterImmersiveView, exitImmersiveView };
 }
 
-function ProgrammeFullscreenControl() {
-  const { isFullscreen, enterFullscreen, exitFullscreen } = useProgrammeFullscreen();
+function ProgrammeImmersiveControl() {
+  const { isImmersive, enterImmersiveView, exitImmersiveView } = useProgrammeImmersiveView();
 
   return (
     <button
       type="button"
       className="programme-fullscreen-control"
-      onClick={isFullscreen ? exitFullscreen : enterFullscreen}
-      aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-      title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+      onClick={isImmersive ? exitImmersiveView : enterImmersiveView}
+      aria-label={isImmersive ? 'Restore programme view' : 'Expand programme view'}
+      title={isImmersive ? 'Restore programme view' : 'Expand programme view'}
     >
-      {isFullscreen ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
+      {isImmersive ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
     </button>
   );
 }
@@ -405,7 +329,7 @@ function ProgramPage() {
   return (
     <>
       {page}
-      <ProgrammeFullscreenControl />
+      <ProgrammeImmersiveControl />
     </>
   );
 }
