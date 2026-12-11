@@ -1,6 +1,11 @@
 import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
-import christmasPhotos, { christmasTaglines, getChristmasPhotoUrl } from '../lib/christmasPhotos';
+import christmasPhotos, {
+  christmasDescriptions,
+  christmasHeadlines,
+  christmasTaglines,
+  getChristmasPhotoUrl,
+} from '../lib/christmasPhotos';
 import useShuffledCarousel from '../hooks/useShuffledCarousel';
 
 function Hero() {
@@ -26,9 +31,12 @@ function Hero() {
       <div className="christmas-home-shade" />
 
       <div className="christmas-home-content" aria-live="polite">
-        <p className="christmas-home-eyebrow"><Sparkles size={17} aria-hidden="true" /> Flourish Tendercare presents</p>
-        <h1>Christmas Carol Celebration</h1>
+        <p className="christmas-home-eyebrow">
+          <Sparkles size={17} aria-hidden="true" /> Christmas Party · Photo {current + 1}
+        </p>
+        <h1>{christmasHeadlines[current]}</h1>
         <p className="christmas-home-tagline">{christmasTaglines[current % christmasTaglines.length]}</p>
+        <p className="christmas-home-description">{christmasDescriptions[current]}</p>
         <a className="christmas-home-cta" href="/christmas/list">Open Programme List</a>
       </div>
 

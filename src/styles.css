@@ -7199,6 +7199,7 @@ main > .section:first-child {
 
 .christmas-carousel-eyebrow,
 .christmas-carousel-copy,
+.christmas-carousel-description,
 .christmas-carousel-content h1 {
   margin: 0;
 }
@@ -7221,6 +7222,13 @@ main > .section:first-child {
 .christmas-carousel-copy {
   max-width: 480px;
   font-size: clamp(1rem, 2vw, 1.28rem);
+  line-height: 1.5;
+}
+
+.christmas-carousel-description {
+  max-width: 500px;
+  margin-top: 0.6rem;
+  font-size: clamp(0.9rem, 1.5vw, 1.08rem);
   line-height: 1.5;
 }
 
@@ -7530,6 +7538,10 @@ main > .section:first-child {
   }
 
   .christmas-carousel-copy {
+    max-width: 330px;
+  }
+
+  .christmas-carousel-description {
     max-width: 330px;
   }
 
@@ -8206,6 +8218,14 @@ html.mobile-programme-immersive .programme-fullscreen-control {
   margin: 1.3rem auto 1.8rem;
   font-size: clamp(1.05rem, 2.4vw, 1.45rem);
   font-weight: 500;
+  text-wrap: balance;
+}
+
+.christmas-home-description {
+  max-width: 620px;
+  margin: -0.8rem auto 1.6rem;
+  font-size: clamp(0.92rem, 1.7vw, 1.12rem);
+  line-height: 1.55;
   text-wrap: balance;
 }
 

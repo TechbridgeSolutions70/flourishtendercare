@@ -23,7 +23,12 @@ import {
   TreePine,
 } from 'lucide-react';
 import schoolLogo from '../Public/logo/logo1.jpeg';
-import christmasPhotos, { christmasTaglines, getChristmasPhotoUrl } from '../lib/christmasPhotos';
+import christmasPhotos, {
+  christmasDescriptions,
+  christmasHeadlines,
+  christmasTaglines,
+  getChristmasPhotoUrl,
+} from '../lib/christmasPhotos';
 import useShuffledCarousel from '../hooks/useShuffledCarousel';
 
 const songs = {
@@ -406,9 +411,10 @@ function ProgramPage() {
 }
 
 const christmasCarouselSlides = christmasPhotos.map((photo, index) => ({
-  eyebrow: 'Christmas wishes',
-  title: 'Christmas Carol Celebration',
+  eyebrow: `Christmas Party · Photo ${index + 1}`,
+  title: christmasHeadlines[index],
   copy: christmasTaglines[index],
+  description: christmasDescriptions[index],
   image: getChristmasPhotoUrl(photo),
 }));
 
@@ -416,7 +422,7 @@ function ChristmasCarousel() {
   const { currentIndex: activeSlide, showPrevious, showNext } = useShuffledCarousel(christmasCarouselSlides.length, 5000);
 
   return (
-    <section className="christmas-carousel" id="christmas-home" aria-label="Christmas wishes">
+    <section className="christmas-carousel" id="christmas-home" aria-label="Christmas Party photo slideshow">
       {christmasCarouselSlides.map((carouselSlide, index) => (
         <div
           key={carouselSlide.image}
@@ -430,9 +436,10 @@ function ChristmasCarousel() {
             <p className="christmas-carousel-eyebrow">{carouselSlide.eyebrow}</p>
             <h1>{carouselSlide.title}</h1>
             <p className="christmas-carousel-copy">{carouselSlide.copy}</p>
+            <p className="christmas-carousel-description">{carouselSlide.description}</p>
             <a className="christmas-carousel-cta" href="/chrismtmas/list">
               <ListOrdered size={18} />
-              <span>Open Order of Program</span>
+              <span>Open Order of Programme</span>
             </a>
           </div>
         </div>
@@ -468,7 +475,7 @@ function ProgramListPage() {
           <ArrowLeft size={19} />
           <span>Home</span>
         </a>
-        <span className="program-all-link">Order of Program</span>
+        <span className="program-all-link">Order of Programme</span>
       </header>
 
       <main className="program-page-main">
@@ -480,7 +487,7 @@ function ProgramListPage() {
           </div>
           <p className="eyebrow">Flourish Tendercare School</p>
           <h1>Christmas Party</h1>
-          <p>End-of-year celebration · Order of Program</p>
+          <p>End-of-year celebration · Order of Programme</p>
           <div className="program-event-meta">
             <span><CalendarDays size={17} /> Friday, 11 December 2026</span>
             <span><Clock3 size={17} /> 12 pm</span>
@@ -514,7 +521,7 @@ function OrderOfServicePage() {
     <div className="page-shell program-page-shell">
       <header className="program-page-header">
         <span className="program-header-home">Christmas celebration</span>
-        <span className="program-all-link">Order of Program</span>
+        <span className="program-all-link">Order of Programme</span>
       </header>
 
       <main className="program-page-main christmas-home-main">
@@ -537,7 +544,7 @@ function ServiceItemPage({ item }) {
           <ArrowLeft size={19} />
           <span>Go back home</span>
         </a>
-        <span className="program-all-link">Order of Program</span>
+        <span className="program-all-link">Order of Programme</span>
       </header>
 
       <main className="program-page-main">
