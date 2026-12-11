@@ -172,7 +172,7 @@ const serviceItems = [
   },
   { slug: 'cake-cutting', title: 'Cutting of Cake' },
   { slug: 'santa-surprise', title: 'Santa Surprise', description: 'Sharing of Gifts' },
-  { slug: 'feliz-navidad', title: 'Feliz Navidad', presenter: 'All Pupils', description: 'Closing performance', songs: ['feliz-navidad'] },
+  { slug: 'feliz-navidad', title: 'Feliz Navidad', presenter: 'All Adorables', description: 'Closing performance', songs: ['feliz-navidad'] },
   {
     slug: 'vote-of-thanks',
     title: 'Vote of Thanks',

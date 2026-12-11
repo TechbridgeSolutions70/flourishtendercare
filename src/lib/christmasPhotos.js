@@ -113,7 +113,7 @@ export const christmasTaglines = [
 ];
 
 export const christmasDescriptions = [
-  'Our pupils welcome the season with laughter, warmth and a little festive sparkle.',
+  'Our Adorables welcome the season with laughter, warmth and a little festive sparkle.',
   'A cheerful gathering brings friends, teachers and families closer.',
   'Bright expressions make this moment one to remember.',
   'Shared celebration reminds us how much happiness comes from being together.',
