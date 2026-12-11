@@ -1,43 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
-
-const christmasPhotos = [
-  'WhatsApp Image 2026-12-11 at 4.04.11 AM (1).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.11 AM.jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.12 AM (1).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.12 AM (2).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.12 AM (3).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.12 AM.jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.17 AM (1).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.17 AM (2).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.17 AM (3).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.17 AM.jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.18 AM (1).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.18 AM (2).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.18 AM (3).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.18 AM (4).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.18 AM (5).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.18 AM.jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.19 AM (1).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.19 AM (2).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.19 AM (3).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.19 AM (4).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.19 AM (5).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.19 AM.jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.20 AM (1).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.20 AM (2).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.20 AM (3).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.20 AM (4).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.20 AM (5).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.20 AM.jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.21 AM (1).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.21 AM (2).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.21 AM (3).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.21 AM (4).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.21 AM.jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.22 AM (1).jpeg',
-  'WhatsApp Image 2026-12-11 at 4.04.22 AM.jpeg',
-];
+import christmasPhotos from '../lib/christmasPhotos';
 
 const christmasTaglines = [
   'A little Christmas magic, a whole lot of joy.',
@@ -87,7 +50,7 @@ function Hero() {
         <p className="christmas-home-eyebrow"><Sparkles size={17} aria-hidden="true" /> Flourish Tendercare presents</p>
         <h1>Christmas Carol Celebration</h1>
         <p className="christmas-home-tagline">{christmasTaglines[current % christmasTaglines.length]}</p>
-        <a className="christmas-home-cta" href="/christmas">Open Programme List</a>
+        <a className="christmas-home-cta" href="/christmas/list">Open Programme List</a>
       </div>
 
       <div className="christmas-home-controls">

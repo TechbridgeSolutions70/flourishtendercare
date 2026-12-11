@@ -7142,13 +7142,14 @@ main > .section:first-child {
 .christmas-home-main {
   width: 100%;
   max-width: none;
-  padding: 0 0 72px;
+  padding: 0;
 }
 
 .christmas-carousel {
   position: relative;
-  height: clamp(520px, 72vh, 680px);
-  min-height: 520px;
+  height: calc(100vh - 76px);
+  height: calc(100dvh - 76px);
+  min-height: 0;
   overflow: hidden;
   background: #12361f;
 }
@@ -7262,15 +7263,18 @@ main > .section:first-child {
   position: absolute;
   z-index: 3;
   left: 50%;
-  bottom: 22px;
+  bottom: 94px;
   display: flex;
   gap: 8px;
+  max-width: calc(100% - 32px);
+  overflow-x: auto;
   transform: translateX(-50%);
 }
 
 .christmas-carousel-dots button {
   width: 9px;
   height: 9px;
+  flex: 0 0 auto;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 999px;
@@ -7489,18 +7493,49 @@ main > .section:first-child {
 }
 
 .program-bottom-nav {
-  display: none;
+  position: fixed;
+  z-index: 1200;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  width: min(440px, calc(100% - 24px));
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px 10px;
+  border: 1px solid rgba(196, 156, 47, 0.4);
+  border-radius: 22px;
+  background: rgba(255, 253, 246, 0.97);
+  box-shadow: 0 12px 36px rgba(17, 49, 78, 0.18);
+  backdrop-filter: blur(14px);
+  transform: translateX(-50%);
+}
+
+.program-bottom-nav a {
+  display: grid;
+  min-width: 72px;
+  justify-items: center;
+  gap: 3px;
+  padding: 6px 8px;
+  color: #17613a;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.program-bottom-nav a.active {
+  border-radius: 14px;
+  background: rgba(185, 29, 43, 0.08);
+  color: #b51f2b;
 }
 
 @media (max-width: 700px) {
   .christmas-home-main {
     width: 100%;
-    padding-bottom: 108px;
   }
 
   .christmas-carousel {
-    height: 68vh;
-    min-height: 460px;
+    height: calc(100vh - 48px);
+    height: calc(100dvh - 48px);
   }
 
   .christmas-carousel-shade {
@@ -7529,7 +7564,7 @@ main > .section:first-child {
 
   .christmas-carousel-arrow { display: none; }
 
-  .christmas-carousel-dots { bottom: 28px; }
+  .christmas-carousel-dots { bottom: 96px; }
 
   .christmas-program-list {
     width: calc(100% - 32px);
@@ -7632,37 +7667,10 @@ main > .section:first-child {
 
   .program-bottom-nav {
     position: fixed;
-    z-index: 1200;
     right: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom));
     left: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    min-height: 68px;
-    padding: 8px 10px;
-    border: 1px solid rgba(196, 156, 47, 0.4);
-    border-radius: 22px;
-    background: rgba(255, 253, 246, 0.97);
-    box-shadow: 0 12px 36px rgba(17, 49, 78, 0.18);
-    backdrop-filter: blur(14px);
-  }
-
-  .program-bottom-nav a {
-    display: grid;
-    justify-items: center;
-    gap: 3px;
-    min-width: 62px;
-    padding: 6px 10px;
-    color: #17613a;
-    font-size: 0.72rem;
-    font-weight: 700;
-  }
-
-  .program-bottom-nav a.active {
-    border-radius: 14px;
-    background: rgba(185, 29, 43, 0.08);
-    color: #b51f2b;
+    width: auto;
+    transform: none;
   }
 
   .service-order-list,

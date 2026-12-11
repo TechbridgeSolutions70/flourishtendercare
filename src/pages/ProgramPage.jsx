@@ -23,11 +23,7 @@ import {
   TreePine,
 } from 'lucide-react';
 import schoolLogo from '../Public/logo/logo1.jpeg';
-import carouselCreche from '../Public/hero/Creche.jpg.jpeg';
-import carouselHero1 from '../Public/hero/heropic1.jpeg';
-import carouselHero2 from '../Public/hero/heropic2.jpeg';
-import carouselHero4 from '../Public/hero/hero pic4.jpeg';
-import carouselHero5 from '../Public/hero/heropic5.jpeg';
+import christmasPhotos from '../lib/christmasPhotos';
 
 const songs = {
   'santa-claus-is-coming': {
@@ -252,6 +248,7 @@ function getRoute() {
   if (!match) return { type: 'not-found' };
   if (!match[1]) return { type: 'order' };
   if (match[1].toLowerCase() === 'song') return { type: 'song', slug: match[2]?.toLowerCase() || '' };
+  if (match[1].toLowerCase() === 'list') return { type: 'program-list' };
   if (match[2]) return { type: 'not-found' };
   return { type: 'service-item', slug: match[1].toLowerCase() };
 }
@@ -387,6 +384,8 @@ function ProgramPage() {
 
   if (route.type === 'order') {
     page = <OrderOfServicePage />;
+  } else if (route.type === 'program-list') {
+    page = <ProgramListPage />;
   } else if (route.type === 'song') {
     const song = songs[route.slug];
     page = song ? <SongLyricsPage song={song} /> : <NotFoundPage />;
@@ -405,38 +404,38 @@ function ProgramPage() {
   );
 }
 
-const christmasCarouselSlides = [
+const christmasCarouselCopy = [
   {
-    image: carouselHero1,
     eyebrow: 'Merry Christmas',
     title: 'Joy to every adorable',
     copy: 'Celebrating love, laughter and growing minds.',
   },
   {
-    image: carouselHero2,
     eyebrow: 'Season of Togetherness',
     title: 'Flourish TenderCare family',
     copy: 'Thank you for making every moment meaningful.',
   },
   {
-    image: carouselHero4,
     eyebrow: 'Christmas Wishes',
     title: 'Peace, hope and happiness',
     copy: 'May every family enjoy a beautiful festive season.',
   },
   {
-    image: carouselHero5,
     eyebrow: 'Celebrate & Shine',
     title: 'Little stars, bright futures',
     copy: 'Nurturing greatness through joyful learning.',
   },
   {
-    image: carouselCreche,
     eyebrow: 'Merry Christmas',
     title: 'A home for joy and discovery',
     copy: 'With love from Flourish TenderCare School.',
   },
 ];
+
+const christmasCarouselSlides = christmasPhotos.map((photo, index) => ({
+  ...christmasCarouselCopy[index % christmasCarouselCopy.length],
+  image: `/christmass/${encodeURIComponent(photo)}`,
+}));
 
 function ChristmasCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -457,29 +456,28 @@ function ChristmasCarousel() {
     setActiveSlide((current) => (current + 1) % christmasCarouselSlides.length);
   };
 
-  const slide = christmasCarouselSlides[activeSlide];
-
   return (
     <section className="christmas-carousel" id="christmas-home" aria-label="Christmas wishes">
       {christmasCarouselSlides.map((carouselSlide, index) => (
         <div
-          key={carouselSlide.title}
+          key={carouselSlide.image}
           className={`christmas-carousel-slide ${index === activeSlide ? 'active' : ''}`}
           aria-hidden={index !== activeSlide}
           style={{ backgroundImage: `url(${carouselSlide.image})` }}
-        />
+        >
+          <div className="christmas-carousel-shade" />
+          <div className="christmas-carousel-content">
+            <img className="christmas-carousel-logo" src={schoolLogo} alt="Flourish TenderCare School" />
+            <p className="christmas-carousel-eyebrow">{carouselSlide.eyebrow}</p>
+            <h1>{carouselSlide.title}</h1>
+            <p className="christmas-carousel-copy">{carouselSlide.copy}</p>
+            <a className="christmas-carousel-cta" href="/chrismtmas/list">
+              <ListOrdered size={18} />
+              <span>Open Order of Program</span>
+            </a>
+          </div>
+        </div>
       ))}
-      <div className="christmas-carousel-shade" />
-      <div className="christmas-carousel-content">
-        <img className="christmas-carousel-logo" src={schoolLogo} alt="Flourish TenderCare School" />
-        <p className="christmas-carousel-eyebrow">{slide.eyebrow}</p>
-        <h1>{slide.title}</h1>
-        <p className="christmas-carousel-copy">{slide.copy}</p>
-        <a className="christmas-carousel-cta" href="#service-order-list">
-          <ListOrdered size={18} />
-          <span>Open Order of Program</span>
-        </a>
-      </div>
       <button type="button" className="christmas-carousel-arrow previous" onClick={showPrevious} aria-label="Previous Christmas wish">
         <ArrowLeft size={22} />
       </button>
@@ -502,24 +500,48 @@ function ChristmasCarousel() {
   );
 }
 
-function OrderOfServicePage() {
+function ProgramListPage() {
+  const [compactHeader, setCompactHeader] = useState(false);
+
+  useEffect(() => {
+    const pageShell = document.querySelector('.program-page-shell');
+    if (!pageShell) return undefined;
+
+    const updateHeader = () => setCompactHeader(pageShell.scrollTop > 100);
+    updateHeader();
+    pageShell.addEventListener('scroll', updateHeader, { passive: true });
+
+    return () => pageShell.removeEventListener('scroll', updateHeader);
+  }, []);
+
   return (
     <div className="page-shell program-page-shell">
       <header className="program-page-header">
-        <span className="program-header-home">Christmas celebration</span>
+        <a className="program-back-link" href="/chrismtmas" aria-label="Back to Christmas home">
+          <ArrowLeft size={19} />
+          <span>Home</span>
+        </a>
         <span className="program-all-link">Order of Program</span>
       </header>
 
-      <main className="program-page-main christmas-home-main">
-        <ChristmasCarousel />
-
-        <section className="christmas-program-list" id="service-order-list">
-          <div className="christmas-program-list-heading">
-            <p className="eyebrow">Christmas Party · Friday, 11 December 2026</p>
-            <h2>Order of Program</h2>
+      <main className="program-page-main">
+        <section className={`program-detail-hero christmas-order-hero ${compactHeader ? 'compact' : ''}`}>
+          <div className="program-event-branding">
+            <TreePine className="program-event-tree" size={44} aria-hidden="true" />
+            <img className="program-school-logo" src={schoolLogo} alt="Flourish Tendercare School logo" />
+            <TreePine className="program-event-tree" size={44} aria-hidden="true" />
           </div>
-          <ol className="service-order-list">
+          <p className="eyebrow">Flourish Tendercare School</p>
+          <h1>Christmas Party</h1>
+          <p>End-of-year celebration · Order of Program</p>
+          <div className="program-event-meta">
+            <span><CalendarDays size={17} /> Friday, 11 December 2026</span>
+            <span><Clock3 size={17} /> 12 pm</span>
+            <span><MapPin size={17} /> School Premises</span>
+          </div>
+        </section>
 
+        <ol className="service-order-list" id="service-order-list">
           {serviceItems.map((item, index) => (
             <li key={item.slug}>
               <a className="service-order-link" href={`/chrismtmas/${item.slug}`}>
@@ -532,11 +554,27 @@ function OrderOfServicePage() {
               </a>
             </li>
           ))}
-          </ol>
-        </section>
+        </ol>
       </main>
 
-      <ProgramBottomNav homeActive listHref="#service-order-list" contentHref="#christmas-home" />
+      <ProgramBottomNav listActive contentHref="#service-order-list" />
+    </div>
+  );
+}
+
+function OrderOfServicePage() {
+  return (
+    <div className="page-shell program-page-shell">
+      <header className="program-page-header">
+        <span className="program-header-home">Christmas celebration</span>
+        <span className="program-all-link">Order of Program</span>
+      </header>
+
+      <main className="program-page-main christmas-home-main">
+        <ChristmasCarousel />
+      </main>
+
+      <ProgramBottomNav homeActive listHref="/chrismtmas/list#service-order-list" contentHref="#christmas-home" />
     </div>
   );
 }
@@ -621,7 +659,7 @@ function ServiceItemPage({ item }) {
         </div>
       </main>
 
-      <ProgramBottomNav contentActive listHref="/chrismtmas#service-order-list" contentHref="#service-content" />
+      <ProgramBottomNav contentActive listHref="/chrismtmas/list#service-order-list" contentHref="#service-content" />
     </div>
   );
 }
@@ -683,7 +721,7 @@ function SongLyricsPage({ song }) {
         </a>
       </main>
 
-      <ProgramBottomNav contentActive listHref="/chrismtmas#service-order-list" contentHref="#song-content" />
+      <ProgramBottomNav contentActive listHref="/chrismtmas/list#service-order-list" contentHref="#song-content" />
     </div>
   );
 }
@@ -743,7 +781,7 @@ function NotFoundPage() {
         <h1>We could not find that page</h1>
         <a className="btn btn-primary" href="/chrismtmas"><ArrowLeft size={18} /> Go back home</a>
       </main>
-      <ProgramBottomNav homeActive listHref="/chrismtmas#service-order-list" contentHref="/chrismtmas#service-order-list" />
+      <ProgramBottomNav homeActive listHref="/chrismtmas/list#service-order-list" contentHref="/chrismtmas/list#service-order-list" />
     </div>
   );
 }
@@ -756,14 +794,20 @@ function getItemSummary(item) {
   return item.description || 'View this part of the service';
 }
 
-function ProgramBottomNav({ homeActive = false, listActive = false, contentActive = false, listHref = '/chrismtmas#service-order-list', contentHref = '#service-content' }) {
+function ProgramBottomNav({
+  homeActive = false,
+  listActive = false,
+  contentActive = false,
+  listHref = '/chrismtmas/list#service-order-list',
+  contentHref = '#service-content',
+}) {
   return (
     <nav className="program-bottom-nav" aria-label="Page navigation">
       <a className={homeActive ? 'active' : ''} href="/chrismtmas" aria-label="Home">
         <Home size={20} />
         <span>Home</span>
       </a>
-      <a className={listActive ? 'active' : ''} href={listHref} aria-label="Program list">
+      <a className={listActive ? 'active' : ''} href={listHref} aria-label="Programme List">
         <ListOrdered size={20} />
         <span>Program List</span>
       </a>
