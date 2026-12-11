@@ -1,17 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import christmasPhotos, { christmasTaglines, getChristmasPhotoUrl } from '../lib/christmasPhotos';
+import useShuffledCarousel from '../hooks/useShuffledCarousel';
 
 function Hero() {
-  const [current, setCurrent] = useState(0);
-
-  useEffect(() => {
-    const intervalId = window.setInterval(() => {
-      setCurrent((index) => (index + 1) % christmasPhotos.length);
-    }, 5500);
-
-    return () => window.clearInterval(intervalId);
-  }, []);
+  const { currentIndex: current, showPrevious, showNext } = useShuffledCarousel(christmasPhotos.length, 5500);
 
   useEffect(() => {
     christmasPhotos.forEach((photo) => {
@@ -20,14 +13,6 @@ function Hero() {
       image.src = getChristmasPhotoUrl(photo);
     });
   }, []);
-
-  const showPrevious = () => {
-    setCurrent((index) => (index - 1 + christmasPhotos.length) % christmasPhotos.length);
-  };
-
-  const showNext = () => {
-    setCurrent((index) => (index + 1) % christmasPhotos.length);
-  };
 
   return (
     <main className="christmas-home" aria-roledescription="carousel" aria-label="Christmas celebration photos">

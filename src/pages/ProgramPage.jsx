@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import schoolLogo from '../Public/logo/logo1.jpeg';
 import christmasPhotos, { christmasTaglines, getChristmasPhotoUrl } from '../lib/christmasPhotos';
+import useShuffledCarousel from '../hooks/useShuffledCarousel';
 
 const songs = {
   'santa-claus-is-coming': {
@@ -412,23 +413,7 @@ const christmasCarouselSlides = christmasPhotos.map((photo, index) => ({
 }));
 
 function ChristmasCarousel() {
-  const [activeSlide, setActiveSlide] = useState(0);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % christmasCarouselSlides.length);
-    }, 5000);
-
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const showPrevious = () => {
-    setActiveSlide((current) => (current - 1 + christmasCarouselSlides.length) % christmasCarouselSlides.length);
-  };
-
-  const showNext = () => {
-    setActiveSlide((current) => (current + 1) % christmasCarouselSlides.length);
-  };
+  const { currentIndex: activeSlide, showPrevious, showNext } = useShuffledCarousel(christmasCarouselSlides.length, 5000);
 
   return (
     <section className="christmas-carousel" id="christmas-home" aria-label="Christmas wishes">
