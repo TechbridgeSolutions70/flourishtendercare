@@ -8156,3 +8156,166 @@ html.mobile-programme-immersive .programme-fullscreen-control {
     animation: none;
   }
 }
+
+.christmas-home {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  place-items: center;
+  background: #12392e;
+  color: #fff;
+  text-align: center;
+}
+
+.christmas-home-photo,
+.christmas-home-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.christmas-home-photo {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 42%;
+  animation: christmasPhotoEnter 900ms ease both;
+}
+
+.christmas-home-shade {
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(5, 23, 18, 0.18) 0%, rgba(5, 23, 18, 0.24) 30%, rgba(5, 23, 18, 0.76) 100%),
+    linear-gradient(90deg, rgba(5, 23, 18, 0.18), transparent 70%);
+}
+
+.christmas-home-content {
+  width: min(100% - 2rem, 820px);
+  padding: 2rem 0 5rem;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.38);
+}
+
+.christmas-home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  color: #ffe6a9;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.christmas-home-content h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.7rem, 8vw, 6.4rem);
+  font-weight: 700;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.christmas-home-tagline {
+  min-height: 1.8em;
+  margin: 1.3rem auto 1.8rem;
+  font-size: clamp(1.05rem, 2.4vw, 1.45rem);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.christmas-home-cta {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: #b51f32;
+  box-shadow: 0 12px 32px rgba(43, 8, 14, 0.28);
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-shadow: none;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.christmas-home-cta:hover {
+  transform: translateY(-2px);
+  background: #971729;
+}
+
+.christmas-home-cta:focus-visible,
+.christmas-home-controls button:focus-visible {
+  outline: 3px solid #ffe6a9;
+  outline-offset: 4px;
+}
+
+.christmas-home-controls {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: clamp(1rem, 4vh, 2.5rem);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #fff;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.christmas-home-controls > span > span {
+  margin: 0 0.3rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.christmas-home-controls button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: rgba(8, 26, 20, 0.35);
+  color: #fff;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.christmas-home-controls button:hover {
+  background: rgba(8, 26, 20, 0.72);
+}
+
+@keyframes christmasPhotoEnter {
+  from { opacity: 0.5; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 600px) {
+  .christmas-home-content {
+    padding-bottom: 6rem;
+  }
+
+  .christmas-home-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+  }
+
+  .christmas-home-controls {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-home-photo,
+  .christmas-home-cta,
+  .christmas-home-controls button {
+    animation: none;
+    transition: none;
+  }
+}
