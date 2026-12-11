@@ -23,7 +23,7 @@ import {
   TreePine,
 } from 'lucide-react';
 import schoolLogo from '../Public/logo/logo1.jpeg';
-import christmasPhotos from '../lib/christmasPhotos';
+import christmasPhotos, { christmasTaglines, getChristmasPhotoUrl } from '../lib/christmasPhotos';
 
 const songs = {
   'santa-claus-is-coming': {
@@ -404,37 +404,11 @@ function ProgramPage() {
   );
 }
 
-const christmasCarouselCopy = [
-  {
-    eyebrow: 'Merry Christmas',
-    title: 'Joy to every adorable',
-    copy: 'Celebrating love, laughter and growing minds.',
-  },
-  {
-    eyebrow: 'Season of Togetherness',
-    title: 'Flourish TenderCare family',
-    copy: 'Thank you for making every moment meaningful.',
-  },
-  {
-    eyebrow: 'Christmas Wishes',
-    title: 'Peace, hope and happiness',
-    copy: 'May every family enjoy a beautiful festive season.',
-  },
-  {
-    eyebrow: 'Celebrate & Shine',
-    title: 'Little stars, bright futures',
-    copy: 'Nurturing greatness through joyful learning.',
-  },
-  {
-    eyebrow: 'Merry Christmas',
-    title: 'A home for joy and discovery',
-    copy: 'With love from Flourish TenderCare School.',
-  },
-];
-
 const christmasCarouselSlides = christmasPhotos.map((photo, index) => ({
-  ...christmasCarouselCopy[index % christmasCarouselCopy.length],
-  image: `/christmass/${encodeURIComponent(photo)}`,
+  eyebrow: 'Christmas wishes',
+  title: 'Christmas Carol Celebration',
+  copy: christmasTaglines[index],
+  image: getChristmasPhotoUrl(photo),
 }));
 
 function ChristmasCarousel() {

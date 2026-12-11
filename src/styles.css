@@ -7545,7 +7545,7 @@ main > .section:first-child {
   .christmas-carousel-content {
     left: 20px;
     right: 20px;
-    bottom: 72px;
+    bottom: max(108px, calc(90px + env(safe-area-inset-bottom)));
   }
 
   .christmas-carousel-logo {

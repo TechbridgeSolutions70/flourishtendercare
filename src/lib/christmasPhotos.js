@@ -36,4 +36,45 @@ const christmasPhotos = [
   'WhatsApp Image 2026-12-11 at 4.04.22 AM.jpeg',
 ];
 
+export const christmasTaglines = [
+  'A little Christmas magic, a whole lot of joy.',
+  'Making merry memories at Flourish Tendercare.',
+  'Our brightest smiles shine even brighter at Christmas.',
+  'Together is the best place to celebrate.',
+  'A season of wonder, kindness, and happy hearts.',
+  'Little moments become treasured Christmas memories.',
+  'Love and laughter fill our school with Christmas cheer.',
+  'Every child brings a special sparkle to the season.',
+  'Celebrating the joy our children share with us.',
+  'A day of festive fun with our Flourish family.',
+  'May your Christmas be bright, warm, and wonderful.',
+  'Growing, learning, and celebrating together.',
+  'The best gift is seeing our children smile.',
+  'Christmas cheer looks good on our little stars.',
+  'Joyful hearts make the season shine.',
+  'Warm wishes from our school family to yours.',
+  'Festive colors, happy faces, joyful memories.',
+  'Our children make every celebration unforgettable.',
+  'Sharing kindness and cheer this Christmas season.',
+  'A classroom full of wonder and holiday joy.',
+  'Little stars bring big Christmas magic.',
+  'Making room for joy, friendship, and festive fun.',
+  'Celebrating the gift of growing together.',
+  'Smiles that make the season sparkle.',
+  'A joyful Christmas, made brighter by our children.',
+  'Sweet memories with the Flourish Tendercare family.',
+  'Let kindness and laughter lead the way this Christmas.',
+  "A season to celebrate every child's shine.",
+  'Merry moments, meaningful memories.',
+  'Our little learners are the heart of the holidays.',
+  'Wishing every family peace, love, and joy.',
+  'Christmas magic starts with a happy heart.',
+  'Together we make the season special.',
+  'Celebrating childhood, community, and Christmas joy.',
+  'From our Flourish family, with love this Christmas.',
+];
+
+export const getChristmasPhotoUrl = (photo) =>
+  `/christmass/${encodeURIComponent(photo).replace(/\(/g, '%28').replace(/\)/g, '%29')}`;
+
 export default christmasPhotos;

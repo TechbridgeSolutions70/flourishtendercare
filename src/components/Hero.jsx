@@ -1,15 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
-import christmasPhotos from '../lib/christmasPhotos';
-
-const christmasTaglines = [
-  'A little Christmas magic, a whole lot of joy.',
-  'Making merry memories together at Flourish Tendercare.',
-  'The brightest season is even brighter when we celebrate together.',
-  'Joy, laughter, and the wonder of Christmas.',
-  'Celebrating the season with our wonderful Flourish family.',
-  'Little moments, big smiles, and Christmas cheer.',
-];
+import christmasPhotos, { christmasTaglines, getChristmasPhotoUrl } from '../lib/christmasPhotos';
 
 function Hero() {
   const [current, setCurrent] = useState(0);
@@ -24,7 +15,7 @@ function Hero() {
 
   useEffect(() => {
     const nextPhoto = new Image();
-    nextPhoto.src = `/christmass/${encodeURIComponent(christmasPhotos[(current + 1) % christmasPhotos.length])}`;
+    nextPhoto.src = getChristmasPhotoUrl(christmasPhotos[(current + 1) % christmasPhotos.length]);
   }, [current]);
 
   const showPrevious = () => {
@@ -40,7 +31,7 @@ function Hero() {
       <img
         key={christmasPhotos[current]}
         className="christmas-home-photo"
-        src={`/christmass/${encodeURIComponent(christmasPhotos[current])}`}
+        src={getChristmasPhotoUrl(christmasPhotos[current])}
         alt={`Flourish Tendercare Christmas celebration ${current + 1}`}
         fetchPriority="high"
       />
