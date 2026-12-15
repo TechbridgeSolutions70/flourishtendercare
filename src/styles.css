@@ -3173,7 +3173,7 @@ main > .section:first-child {
   width: 100%;
   max-width: none;
   min-width: 0;
-  padding: 16px 22px;
+  padding: 8px 22px;
   background: var(--topbar-bg);
   backdrop-filter: blur(14px);
   border: 0; /* remove inner border so full-bleed */
@@ -3203,11 +3203,11 @@ main > .section:first-child {
 .hero-background { transition: transform 12s ease; }
 .hero:hover .hero-background { transform: scale(1.06); }
 .brand { display:flex; align-items:center; gap:8px; min-width: 0; flex: 1 1 0; }
-.brand-logo-link { display: flex; flex: 0 0 96px; align-items: center; }
+.brand-logo-link { display: flex; flex: 0 0 72px; align-items: center; }
 .brand-logo {
-  width: 96px;
-  height: 96px;
-  flex: 0 0 96px;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
   object-fit: contain;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.95);
